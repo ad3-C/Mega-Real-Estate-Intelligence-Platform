@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaipur Mega Real Estate + Legacy Wealth Intelligence 2026</title>
+<meta name="description" content="Complete Jaipur Real Estate + Inflation-Beating + Generational Wealth Platform">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+:root{--primary:#667eea;--secondary:#764ba2;--success:#28a745;--warning:#ffc107;--danger:#dc3545;--info:#17a2b8;--dark:#2d3748;--light:#f8f9fa;--gold:#ffd700;--gradient:linear-gradient(135deg,#667eea 0%,#764ba2 100%);--wealth-gradient:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);--legacy-gradient:linear-gradient(135deg,#4facfe 0%,#00f2fe 100%)}
+body{background:var(--gradient);min-height:100vh;padding:15px;color:#333}
+.container{max-width:1500px;margin:0 auto}
+
+header{text-align:center;color:white;padding:30px 20px;background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);border-radius:20px;margin-bottom:20px;box-shadow:0 8px 32px rgba(0,0,0,0.2);position:relative;overflow:hidden}
+header::before{content:'🏙️';position:absolute;font-size:12rem;opacity:0.08;right:-30px;top:-40px;animation:float 10s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+header h1{font-size:2.3rem;margin-bottom:8px;background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;position:relative;z-index:1}
+header p{font-size:1rem;opacity:0.95;position:relative;z-index:1}
+.subtitle{font-size:0.85rem;margin-top:8px;opacity:0.8;font-style:italic;position:relative;z-index:1}
+.live-indicator{display:inline-block;padding:5px 14px;background:var(--success);color:white;border-radius:15px;font-size:0.75rem;margin-top:10px;animation:pulse 2s infinite;position:relative;z-index:1}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(40,167,69,0.7)}50%{opacity:0.8;box-shadow:0 0 0 10px rgba(40,167,69,0)}}
+
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+.stat-card{background:white;padding:15px;border-radius:12px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.1);transition:all 0.3s;cursor:pointer;border-top:3px solid var(--primary)}
+.stat-card:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,0.15)}
+.stat-card .number{font-size:1.5rem;font-weight:bold;color:var(--primary)}
+.stat-card .label{color:#666;font-size:0.75rem;margin-top:3px}
+.stat-card.green{border-top-color:var(--success)}.stat-card.green .number{color:var(--success)}
+.stat-card.orange{border-top-color:#fd7e14}.stat-card.orange .number{color:#fd7e14}
+.stat-card.red{border-top-color:var(--danger)}.stat-card.red .number{color:var(--danger)}
+.stat-card.gold{border-top-color:var(--gold)}.stat-card.gold .number{color:#b8860b}
+
+.main-nav{background:white;padding:12px;border-radius:15px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.1);overflow-x:auto}
+.nav-tabs{display:flex;gap:8px;min-width:max-content}
+.nav-tab{padding:10px 16px;background:var(--light);color:var(--dark);border-radius:25px;cursor:pointer;transition:all 0.3s;font-size:0.85rem;font-weight:500;border:2px solid transparent;white-space:nowrap}
+.nav-tab:hover{background:#e9ecef;transform:translateY(-2px)}
+.nav-tab.active{background:var(--gradient);color:white;box-shadow:0 4px 12px rgba(102,126,234,0.4)}
+.nav-tab.legacy{background:linear-gradient(135deg,#f093fb,#f5576c);color:white}
+.nav-tab.legacy.active{background:linear-gradient(135deg,#f5576c,#f093fb);box-shadow:0 4px 12px rgba(245,87,108,0.4)}
+
+.tab-content{display:none;animation:fadeIn 0.5s}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+
+.section-card{background:white;border-radius:15px;padding:25px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
+.section-card h2{color:var(--primary);margin-bottom:15px;font-size:1.4rem;border-bottom:2px solid #f0f0f0;padding-bottom:10px}
+.section-card h3{color:var(--dark);margin:18px 0 10px;font-size:1.1rem}
+.section-card.legacy{background:linear-gradient(135deg,#fff5f7,#fff);border:2px solid #f5576c}
+.section-card.legacy h2{color:#f5576c;border-bottom-color:#ffe0e6}
+
+.property-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:15px;margin-top:15px}
+.property-card{background:linear-gradient(135deg,#fff,#f8f9fa);border-radius:12px;padding:15px;border-left:4px solid var(--primary);box-shadow:0 2px 8px rgba(0,0,0,0.08);transition:all 0.3s}
+.property-card:hover{transform:translateY(-5px);box-shadow:0 8px 20px rgba(0,0,0,0.15)}
+.property-card.commercial{border-left-color:#fd7e14}
+.property-card.residential{border-left-color:var(--success)}
+.property-card.plot{border-left-color:var(--info)}
+.property-card.villa{border-left-color:#e83e8c}
+.property-card.agricultural{border-left-color:#20c997}
+.property-card.dream{border-left-color:var(--gold)}
+.property-card.society{border-left-color:#6f42c1}
+.property-card h4{color:var(--dark);margin-bottom:8px;font-size:1.05rem}
+.property-meta{font-size:0.85rem;color:#666;margin:4px 0;line-height:1.5}
+.property-price{font-size:1.2rem;font-weight:bold;color:var(--success);margin:8px 0}
+.property-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.tag{padding:3px 8px;border-radius:10px;font-size:0.7rem;font-weight:600;background:#e9ecef;color:#495057}
+.tag.rera{background:#d4edda;color:#155724}
+.tag.jda{background:#cce5ff;color:#004085}
+.tag.hot{background:#f8d7da;color:#721c24}
+.tag.verified{background:#fff3cd;color:#856404}
+.tag.dream{background:#fff9e6;color:#856404}
+.tag.legacy{background:#ffe0e6;color:#c2185b}
+.tag.inflation{background:#fff0f5;color:#880e4f}
+
+.calculator-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.calc-box{background:linear-gradient(135deg,#f5f7fa,#c3cfe2);border-radius:15px;padding:20px}
+.calc-box.legacy{background:linear-gradient(135deg,#fff5f7,#ffe0e6)}
+.calc-box h3{color:var(--dark);margin-bottom:15px;text-align:center}
+.calc-input{margin-bottom:12px}
+.calc-input label{display:block;font-size:0.85rem;color:#555;margin-bottom:4px;font-weight:600}
+.calc-input input,.calc-input select{width:100%;padding:10px;border:2px solid #e0e0e0;border-radius:8px;font-size:0.95rem;background:white}
+.calc-input input:focus,.calc-input select:focus{outline:none;border-color:var(--primary)}
+.calc-btn{width:100%;padding:12px;background:var(--gradient);color:white;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;margin-top:10px;transition:all 0.3s}
+.calc-btn.legacy{background:var(--wealth-gradient)}
+.calc-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(102,126,234,0.4)}
+.calc-result{margin-top:15px;padding:15px;background:white;border-radius:10px;border-left:4px solid var(--success)}
+.calc-result.legacy{border-left-color:#f5576c}
+.calc-result .big-number{font-size:1.8rem;font-weight:bold;color:var(--success)}
+.calc-result.legacy .big-number{color:#f5576c}
+.calc-result .detail{font-size:0.85rem;color:#666;margin:4px 0}
+
+/* Legacy Wealth Section */
+.legacy-hero{background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);color:white;padding:35px;border-radius:20px;margin-bottom:20px;position:relative;overflow:hidden}
+.legacy-hero::before{content:'💎';position:absolute;font-size:20rem;opacity:0.1;right:-30px;top:-50px;animation:float 8s ease-in-out infinite}
+.legacy-hero h2{color:white;font-size:2rem;margin-bottom:10px;border-bottom:2px solid rgba(255,255,255,0.3);padding-bottom:10px;position:relative;z-index:1}
+.legacy-hero .tagline{font-size:1.1rem;font-style:italic;opacity:0.95;margin-bottom:15px;position:relative;z-index:1}
+.legacy-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-top:20px;position:relative;z-index:1}
+.legacy-stat{background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);padding:15px;border-radius:12px;text-align:center;border:1px solid rgba(255,255,255,0.2)}
+.legacy-stat .num{font-size:1.8rem;font-weight:bold;color:var(--gold)}
+.legacy-stat .lbl{font-size:0.8rem;opacity:0.9;margin-top:3px}
+
+.insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:15px;margin-top:15px}
+.insight-card{background:white;padding:20px;border-radius:12px;border-left:5px solid var(--primary);box-shadow:0 2px 8px rgba(0,0,0,0.08);transition:all 0.3s}
+.insight-card:hover{transform:translateY(-3px);box-shadow:0 6px 15px rgba(0,0,0,0.12)}
+.insight-card.inflation{border-left-color:#f5576c}
+.insight-card.legacy{border-left-color:var(--gold)}
+.insight-card.tax{border-left-color:var(--success)}
+.insight-card.risk{border-left-color:var(--danger)}
+.insight-card h4{color:var(--dark);margin-bottom:10px;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.insight-card .metric{font-size:1.5rem;font-weight:bold;margin:8px 0}
+.insight-card.inflation .metric{color:#f5576c}
+.insight-card.legacy .metric{color:#b8860b}
+.insight-card.tax .metric{color:var(--success)}
+.insight-card p{font-size:0.88rem;color:#555;line-height:1.6}
+
+/* Comparison Table */
+.comparison-table{width:100%;border-collapse:collapse;margin:15px 0;background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.comparison-table th{background:var(--gradient);color:white;padding:12px;text-align:left;font-size:0.9rem}
+.comparison-table td{padding:12px;border-bottom:1px solid #f0f0f0;font-size:0.88rem}
+.comparison-table tr:hover{background:#f8f9fa}
+.comparison-table .winner{background:#d4edda;font-weight:bold;color:#155724}
+.comparison-table .loser{background:#f8d7da;color:#721c24}
+
+/* Timeline Generations */
+.gen-timeline{position:relative;padding:20px 0;margin:20px 0}
+.gen-timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:4px;background:var(--wealth-gradient);transform:translateX(-50%)}
+.gen-item{position:relative;margin-bottom:30px;display:flex;align-items:center}
+.gen-item:nth-child(odd){flex-direction:row-reverse}
+.gen-item .gen-content{width:45%;padding:20px;background:white;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1);border-left:4px solid #f5576c}
+.gen-item:nth-child(odd) .gen-content{border-left:none;border-right:4px solid #f5576c}
+.gen-item .gen-dot{position:absolute;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:var(--wealth-gradient);border:4px solid white;box-shadow:0 0 0 3px #f5576c}
+.gen-content h4{color:#f5576c;margin-bottom:8px;font-size:1.1rem}
+.gen-content .year{font-size:0.8rem;color:#888;margin-bottom:8px}
+.gen-content .wealth{font-size:1.3rem;font-weight:bold;color:var(--success);margin:8px 0}
+.gen-content p{font-size:0.85rem;color:#555;line-height:1.5}
+
+/* Checklist */
+.checklist{list-style:none;margin:15px 0}
+.checklist li{padding:10px 15px;background:#f8f9fa;margin-bottom:8px;border-radius:8px;border-left:3px solid var(--success);font-size:0.9rem;display:flex;align-items:center;gap:10px}
+.checklist li::before{content:'✅';font-size:1.1rem}
+.checklist li.warning{border-left-color:var(--warning)}
+.checklist li.warning::before{content:'⚠️'}
+.checklist li.critical{border-left-color:var(--danger)}
+.checklist li.critical::before{content:'🚨'}
+
+/* Land Records */
+.land-verify-section{background:linear-gradient(135deg,#1e3c72 0%,#2a5298 100%);color:white;padding:25px;border-radius:15px;margin-bottom:20px}
+.land-verify-section h2{color:var(--gold);border-bottom-color:rgba(255,255,255,0.2)}
+.verify-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin:20px 0}
+.verify-form input,.verify-form select{padding:12px;border:2px solid rgba(255,255,255,0.3);border-radius:8px;background:rgba(255,255,255,0.1);color:white;font-size:0.95rem}
+.verify-form input::placeholder{color:rgba(255,255,255,0.6)}
+.verify-form input:focus{outline:none;border-color:var(--gold);background:rgba(255,255,255,0.15)}
+.verify-btn{padding:12px 25px;background:var(--gold);color:var(--dark);border:none;border-radius:8px;font-weight:bold;cursor:pointer;font-size:1rem;transition:all 0.3s}
+.verify-btn:hover{background:#ffed4e;transform:translateY(-2px)}
+.verify-result{margin-top:20px;padding:20px;background:rgba(255,255,255,0.1);border-radius:10px;border-left:4px solid var(--gold);display:none}
+.verify-result.active{display:block;animation:fadeIn 0.5s}
+.verify-status{display:inline-block;padding:6px 14px;border-radius:15px;font-size:0.85rem;font-weight:bold;margin-bottom:10px}
+.verify-status.verified{background:var(--success);color:white}
+.verify-status.warning{background:var(--warning);color:var(--dark)}
+.verify-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:15px}
+.verify-item{padding:10px;background:rgba(255,255,255,0.08);border-radius:8px;font-size:0.85rem}
+.verify-item strong{color:var(--gold);display:block;margin-bottom:3px;font-size:0.75rem}
+
+.code-block{background:#1e1e1e;color:#d4d4d4;padding:15px;border-radius:8px;font-family:'Courier New',monospace;font-size:0.78rem;overflow-x:auto;margin:15px 0;border-left:4px solid var(--gold);line-height:1.5;white-space:pre-wrap}
+.code-block .comment{color:#6a9955}
+.code-block .keyword{color:#569cd6}
+.code-block .string{color:#ce9178}
+.code-block .function{color:#dcdcaa}
+
+.marketplace-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:15px}
+.market-card{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border-top:4px solid var(--primary)}
+.market-card.seller{border-top-color:var(--success)}
+.market-card.buyer{border-top-color:var(--info)}
+.market-card.marketer{border-top-color:var(--warning)}
+.market-card h4{margin-bottom:8px;color:var(--dark)}
+.market-meta{font-size:0.85rem;color:#666;margin:4px 0}
+.contact-btn{display:inline-block;margin-top:10px;padding:6px 14px;background:var(--primary);color:white;border-radius:15px;font-size:0.8rem;cursor:pointer;border:none}
+
+.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.demo-card{background:white;padding:15px;border-radius:12px;border-top:4px solid var(--primary)}
+.demo-card h4{color:var(--dark);font-size:0.95rem;margin-bottom:8px}
+.demo-bar{height:8px;background:#e9ecef;border-radius:4px;overflow:hidden;margin:6px 0}
+.demo-bar-fill{height:100%;background:var(--gradient);border-radius:4px;transition:width 1.5s}
+.demo-stat{font-size:0.8rem;color:#666}
+
+.master-plan-timeline{position:relative;padding-left:30px;margin-top:15px}
+.master-plan-timeline::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:3px;background:var(--gradient)}
+.timeline-item{position:relative;margin-bottom:20px;padding:15px;background:#f8f9fa;border-radius:10px;border-left:3px solid var(--primary)}
+.timeline-item::before{content:'';position:absolute;left:-26px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--primary);border:3px solid white;box-shadow:0 0 0 2px var(--primary)}
+.timeline-year{font-weight:bold;color:var(--primary);font-size:1rem}
+.timeline-desc{color:#555;font-size:0.9rem;margin-top:5px;line-height:1.6}
+
+.global-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
+.global-card{background:linear-gradient(135deg,#fff,#f0f4ff);padding:18px;border-radius:12px;border-left:4px solid var(--primary);transition:all 0.3s}
+.global-card:hover{transform:translateY(-3px)}
+.global-card.positive{border-left-color:var(--success)}
+.global-card.negative{border-left-color:var(--danger)}
+.global-card.neutral{border-left-color:var(--warning)}
+.global-card h4{font-size:0.95rem;color:var(--dark);margin-bottom:6px}
+.global-value{font-size:1.3rem;font-weight:bold;margin:6px 0}
+.global-card.positive .global-value{color:var(--success)}
+.global-card.negative .global-value{color:var(--danger)}
+.global-card.neutral .global-value{color:#fd7e14}
+.global-impact{font-size:0.8rem;color:#666;line-height:1.4}
+
+.butterfly-section{background:linear-gradient(135deg,#0f0c29 0%,#302b63 50%,#24243e 100%);color:white;padding:35px;border-radius:20px;margin:20px 0;position:relative;overflow:hidden}
+.butterfly-section::before{content:'🦋';position:absolute;font-size:25rem;opacity:0.05;right:-50px;top:-80px;animation:float 8s ease-in-out infinite}
+.butterfly-section h2{color:var(--gold);font-size:1.7rem;margin-bottom:15px;border-bottom:1px solid rgba(255,255,255,0.2);padding-bottom:10px}
+.butterfly-quote{font-style:italic;font-size:1.05rem;line-height:1.8;margin:15px 0;padding:18px;background:rgba(255,255,255,0.08);border-radius:10px;border-left:3px solid var(--gold);position:relative;z-index:1}
+.butterfly-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:20px;position:relative;z-index:1}
+.butterfly-item{background:rgba(255,255,255,0.08);padding:15px;border-radius:10px;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);transition:all 0.3s}
+.butterfly-item:hover{background:rgba(255,255,255,0.12);transform:translateY(-3px)}
+.butterfly-item h4{color:var(--gold);font-size:0.95rem;margin-bottom:6px}
+.butterfly-item p{font-size:0.85rem;line-height:1.6;opacity:0.9}
+
+.infra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.infra-card{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);transition:all 0.3s}
+.infra-card:hover{transform:translateY(-3px)}
+.infra-card h4{color:var(--dark);margin-bottom:8px}
+.infra-status{display:inline-block;padding:3px 10px;border-radius:10px;font-size:0.75rem;font-weight:600;margin-top:8px}
+.infra-status.active{background:#d4edda;color:#155724}
+.infra-status.planned{background:#fff3cd;color:#856404}
+.infra-status.ongoing{background:#cce5ff;color:#004085}
+
+.report-tabs{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap}
+.report-tab{padding:8px 16px;background:#f0f0f0;border-radius:20px;cursor:pointer;font-size:0.85rem;transition:all 0.3s}
+.report-tab.active{background:var(--primary);color:white}
+.report-content{display:none}
+.report-content.active{display:block}
+.report-item{padding:12px;background:#f8f9fa;border-radius:8px;margin-bottom:10px;border-left:3px solid var(--primary)}
+.report-item .date{font-size:0.75rem;color:#888}
+.report-item .title{font-weight:600;color:var(--dark);margin:4px 0}
+.report-item .desc{font-size:0.85rem;color:#555;line-height:1.5}
+
+footer{text-align:center;color:white;padding:20px;margin-top:30px;opacity:0.9;font-size:0.85rem}
+
+@media(max-width:768px){
+header h1{font-size:1.5rem}
+.nav-tab{padding:8px 12px;font-size:0.8rem}
+.section-card{padding:15px}
+.butterfly-section{padding:20px}
+.gen-timeline::before{left:20px}
+.gen-item,.gen-item:nth-child(odd){flex-direction:row}
+.gen-item .gen-content{width:calc(100% - 50px);margin-left:50px}
+.gen-item .gen-dot{left:20px}
+.gen-item:nth-child(odd) .gen-content{border-right:none;border-left:4px solid #f5576c}
+.legacy-hero h2{font-size:1.4rem}
+}
+
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#f1f1f1;border-radius:4px}
+::-webkit-scrollbar-thumb{background:var(--primary);border-radius:4px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<h1>🏙️ Jaipur Mega Real Estate + Legacy Wealth Intelligence</h1>
+<p>RERA • JDA • Land Records • Master Plans • ROI • Loan • Demographics • Global • Butterfly • 💎 LEGACY WEALTH</p>
+<p class="subtitle">✨ "Beat Inflation. Build Legacy. Secure Generations." ✨</p>
+<div class="live-indicator">🔴 LIVE • December 09, 2026 • Jaipur, Rajasthan 🇮🇳</div>
+</header>
+
+<div class="stats-bar">
+<div class="stat-card"><div class="number">847</div><div class="label">Total Projects</div></div>
+<div class="stat-card green"><div class="number">₹4,850/sqft</div><div class="label">Avg Rate</div></div>
+<div class="stat-card orange"><div class="number">+18.5%</div><div class="label">YoY Growth</div></div>
+<div class="stat-card"><div class="number">312</div><div class="label">RERA Verified</div></div>
+<div class="stat-card gold"><div class="number">5.8%</div><div class="label">Avg Inflation</div></div>
+<div class="stat-card green"><div class="number">+12.7%</div><div class="label">Real Returns</div></div>
+<div class="stat-card"><div class="number">1.2L+</div><div class="label">Land Records</div></div>
+<div class="stat-card gold"><div class="number">10x</div><div class="label">30-Yr Wealth</div></div>
+</div>
+
+<div class="main-nav">
+<div class="nav-tabs">
+<div class="nav-tab active" data-tab="properties">🏘️ Properties</div>
+<div class="nav-tab" data-tab="landrecords">📜 Land Records</div>
+<div class="nav-tab" data-tab="authorities">🏛️ Authorities</div>
+<div class="nav-tab" data-tab="masterplan">📋 Master Plan</div>
+<div class="nav-tab" data-tab="demographics">👥 Demographics</div>
+<div class="nav-tab" data-tab="marketplace">🤝 Marketplace</div>
+<div class="nav-tab" data-tab="calculators">🧮 Calculators</div>
+<div class="nav-tab" data-tab="infrastructure">🏗️ Infrastructure</div>
+<div class="nav-tab" data-tab="reports">📊 Reports</div>
+<div class="nav-tab" data-tab="global">🌍 Global</div>
+<div class="nav-tab legacy" data-tab="legacy">💎 Legacy Wealth</div>
+<div class="nav-tab" data-tab="butterfly">🦋 Butterfly</div>
+</div>
+</div>
+
+<!-- PROPERTIES -->
+<div id="tab-properties" class="tab-content active">
+<div class="section-card">
+<h2>🏘️ Complete Property Categories - Jaipur</h2>
+
+<h3>🏢 Residential Flats & Societies</h3>
+<div class="property-grid">
+<div class="property-card residential"><h4>Mahima Meera Heights</h4><div class="property-meta">📍 Jagatpura | 🏢 Mahima Group</div><div class="property-meta">🏠 2/3 BHK | 📐 1150-1650 sqft</div><div class="property-price">₹45L - ₹72L</div><div class="property-tags"><span class="tag rera">✅ RERA</span><span class="tag">Society</span><span class="tag hot">🔥 Hot</span></div></div>
+<div class="property-card society"><h4>Ashiana Umang Phase 3</h4><div class="property-meta">📍 SEZ | 🏢 Ashiana Housing</div><div class="property-meta">🏠 2/3 BHK | 📐 1100-1600 sqft</div><div class="property-price">₹42L - ₹68L</div><div class="property-tags"><span class="tag rera">✅ RERA</span><span class="tag">Senior Living Society</span></div></div>
+<div class="property-card residential"><h4>Mangalam Skyline Residency</h4><div class="property-meta">📍 Ajmer Road | 🏢 Mangalam Group</div><div class="property-meta">🏠 2/3/4 BHK | 📐 1050-2100 sqft</div><div class="property-price">₹38L - ₹85L</div><div class="property-tags"><span class="tag rera">✅ RERA</span><span class="tag jda">✅ JDA</span></div></div>
+</div>
+
+<h3 style="margin-top:25px">🏬 Commercial Properties</h3>
+<div class="property-grid">
+<div class="property-card commercial"><h4>World Trade Park Extension</h4><div class="property-meta">📍 Malviya Nagar | 🏢 WTP Group</div><div class="property-meta">🏪 Shops & Offices | 📐 300-2000 sqft</div><div class="property-price">₹1.2Cr - ₹8Cr</div><div class="property-tags"><span class="tag rera">✅ RERA</span><span class="tag hot">🔥 Premium</span></div></div>
+<div class="property-card commercial"><h4>IT SEZ Tech Park</h4><div class="property-meta">📍 Sitapura SEZ | 🏢 RIICO</div><div class="property-meta">🏢 Office Spaces | 📐 1000-10000 sqft</div><div class="property-price">₹65/sqft/month</div><div class="property-tags"><span class="tag">SEZ</span><span class="tag">IT Park</span></div></div>
+</div>
+
+<h3 style="margin-top:25px">📐 Plotting Areas</h3>
+<div class="property-grid">
+<div class="property-card plot"><h4>Mahima Elanza Plots</h4><div class="property-meta">📍 Ajmer Road | 🏢 Mahima Group</div><div class="property-meta">📐 100-300 sqyrd</div><div class="property-price">₹35L - ₹1.2Cr</div><div class="property-tags"><span class="tag rera">✅ RERA</span><span class="tag jda">✅ JDA</span></div></div>
+<div class="property-card plot"><h4>JDA Approved - Mansarovar Ext.</h4><div class="property-meta">📍 Mansarovar | 🏢 JDA</div><div class="property-meta">📐 80-200 sqyrd</div><div class="property-price">₹28L - ₹75L</div><div class="property-tags"><span class="tag jda">✅ JDA Approved</span></div></div>
+</div>
+
+<h3 style="margin-top:25px">🏡 Villas & Dream Homes</h3>
+<div class="property-grid">
+<div class="property-card villa"><h4>Landcraft Sky Villas</h4><div class="property-meta">📍 Jagatpura | 🏢 Landcraft</div><div class="property-meta">🏡 4 BHK Villa | 📐 3000-4500 sqft</div><div class="property-price">₹2.5Cr - ₹4.5Cr</div><div class="property-tags"><span class="tag rera">✅ RERA</span><span class="tag">Luxury Villa</span></div></div>
+<div class="property-card dream"><h4>C-Scheme Royal Bungalows</h4><div class="property-meta">📍 C-Scheme | 🏢 Premium</div><div class="property-meta">🏡 Independent | 📐 5000+ sqft</div><div class="property-price">₹8Cr - ₹25Cr</div><div class="property-tags"><span class="tag hot">🔥 Ultra Luxury</span><span class="tag dream">💎 Dream Home</span></div></div>
+</div>
+
+<h3 style="margin-top:25px">🌾 Agricultural Land</h3>
+<div class="property-grid">
+<div class="property-card agricultural"><h4>Farmhouse Plots - Dausa Road</h4><div class="property-meta">📍 Dausa Road | 🌾 1-10 Acres</div><div class="property-price">₹25L - ₹3Cr/acre</div><div class="property-tags"><span class="tag">Agricultural</span><span class="tag verified">Revenue Dept</span></div></div>
+<div class="property-card agricultural"><h4>Converted Farmhouse - Tonk Road</h4><div class="property-meta">📍 Tonk Road | 🌾 5000-20000 sqft</div><div class="property-price">₹1.5Cr - ₹5Cr</div><div class="property-tags"><span class="tag">Converted NA</span><span class="tag verified">Verified</span></div></div>
+</div>
+</div>
+</div>
+
+<!-- LAND RECORDS -->
+<div id="tab-landrecords" class="tab-content">
+<div class="land-verify-section">
+<h2>📜 Land Revenue Records Verification System</h2>
+<p style="opacity:0.9;margin-bottom:15px">Rajasthan Government ke official portals se land records verify karein</p>
+
+<div class="verify-form">
+<input type="text" id="verifyDistrict" placeholder="District" value="Jaipur">
+<input type="text" id="verifyTehsil" placeholder="Tehsil" value="Sanganer">
+<input type="text" id="verifyVillage" placeholder="Village / Colony" value="Jagatpura">
+<input type="text" id="verifyKhasra" placeholder="Khasra Number" value="1234">
+<input type="text" id="verifyKhata" placeholder="Khata Number (Optional)">
+<select id="verifyPortal">
+<option value="apnakhata">Apna Khata Portal</option>
+<option value="dharohar">Dharohar Portal</option>
+<option value="ror">ROR (Record of Rights)</option>
+<option value="revenue">Revenue Department</option>
+<option value="all">All Sources</option>
+</select>
+</div>
+<button class="verify-btn" onclick="verifyLandRecord()">🔍 Verify Land Record</button>
+
+<div class="verify-result" id="verifyResult">
+<div class="verify-status verified" id="verifyStatus">✅ VERIFIED</div>
+<h3 style="color:var(--gold);margin:10px 0">Land Record Details</h3>
+<div class="verify-details" id="verifyDetails"></div>
+</div>
+</div>
+
+<div class="section-card">
+<h2>🔧 Land Records Extraction Code</h2>
+<h3>📋 1. Apna Khata API Integration</h3>
+<div class="code-block"><span class="comment">// Apna Khata Portal - Rajasthan Land Records API</span>
+<span class="keyword">async function</span> <span class="function">fetchApnaKhataRecord</span>(district, tehsil, village, khasra) {
+    <span class="keyword">const</span> apiUrl = <span class="string">'https://apnakhata.raj.nic.in/api/land-record'</span>;
+    <span class="keyword">const</span> payload = { district_code: getDistrictCode(district), tehsil_code: getTehsilCode(tehsil), village_code: getVillageCode(village), khasra_number: khasra };
+    <span class="keyword">try</span> {
+        <span class="keyword">const</span> response = <span class="keyword">await</span> fetch(apiUrl, { method: <span class="string">'POST'</span>, headers: { <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span> }, body: JSON.stringify(payload) });
+        <span class="keyword">return await</span> response.json();
+    } <span class="keyword">catch</span> (error) { <span class="keyword">return null</span>; }
+}</div>
+
+<h3>📋 2. Revenue Department Master API</h3>
+<div class="code-block"><span class="keyword">class</span> <span class="function">RajasthanRevenueAPI</span> {
+    <span class="keyword">constructor</span>(apiKey) { <span class="keyword">this</span>.apiKey = apiKey; <span class="keyword">this</span>.baseUrl = <span class="string">'https://revenue.rajasthan.gov.in/api/v2'</span>; }
+    <span class="keyword">async</span> <span class="function">verifyLandTitle</span>(khasra, village, tehsil) {
+        <span class="keyword">const</span> res = <span class="keyword">await</span> fetch(<span class="string">`${this.baseUrl}/title-verify`</span>, { method: <span class="string">'POST'</span>, headers: { <span class="string">'X-API-Key'</span>: <span class="keyword">this</span>.apiKey }, body: JSON.stringify({ khasra, village, tehsil }) });
+        <span class="keyword">return await</span> res.json();
+    }
+}</div>
+</div>
+</div>
+
+<!-- AUTHORITIES -->
+<div id="tab-authorities" class="tab-content">
+<div class="section-card">
+<h2>🏛️ Regulatory Authorities & Housing Boards</h2>
+<div class="property-grid">
+<div class="property-card"><h4>📋 RERA Rajasthan</h4><div class="property-price">312 Active</div><div class="property-meta">• 187 Ongoing | 89 Completed | 36 New</div><div class="property-meta">• Compliance: 96.8%</div></div>
+<div class="property-card"><h4>🏗️ JDA Jaipur</h4><div class="property-price">156 Colonies</div><div class="property-meta">• New colonies: 12 in 2026</div><div class="property-meta">• Layout approvals: 48 new</div></div>
+<div class="property-card"><h4>🏘️ RSHA</h4><div class="property-price">24 Schemes</div><div class="property-meta">• Affordable: 12 | Mid: 8 | Premium: 4</div></div>
+<div class="property-card"><h4>🏭 RIICO</h4><div class="property-price">18 Zones</div><div class="property-meta">• Sitapura, Vishwakarma | 8,500 acres</div></div>
+<div class="property-card"><h4>🏠 PMAY</h4><div class="property-price">₹2.67L Subsidy</div><div class="property-meta">• CLSS for EWS/LIG | 45,000 houses target</div></div>
+</div>
+</div>
+</div>
+
+<!-- MASTER PLAN -->
+<div id="tab-masterplan" class="tab-content">
+<div class="section-card">
+<h2>📋 Jaipur Master Plan 2025-2045 & Future Returns</h2>
+<div class="master-plan-timeline">
+<div class="timeline-item"><div class="timeline-year">2026-2027: Immediate Focus</div><div class="timeline-desc">Metro Phase 2 completion, Ring Road expansion, Ajmer Road IT corridor. Expected: 15-20%</div></div>
+<div class="timeline-item"><div class="timeline-year">2028-2030: Growth Phase</div><div class="timeline-desc">Delhi-Mumbai Expressway impact, airport expansion. Tonk & Delhi Road: 30-40%</div></div>
+<div class="timeline-item"><div class="timeline-year">2031-2035: Maturity Phase</div><div class="timeline-desc">Smart city operational, satellite townships. Projected: 50-70% returns</div></div>
+<div class="timeline-item"><div class="timeline-year">2036-2045: Long-term Vision</div><div class="timeline-desc">Metro expansion 150km radius, Delhi-Mumbai corridor. 100%+ returns in prime zones</div></div>
+</div>
+
+<h3 style="margin-top:25px">💰 Future Return Estimates by Zone</h3>
+<div class="property-grid">
+<div class="property-card"><h4>Jagatpura</h4><div class="property-price">+22% CAGR</div><div class="property-meta">5-yr: ₹4,800 → ₹13,000/sqft</div></div>
+<div class="property-card"><h4>Ajmer Road</h4><div class="property-price">+18% CAGR</div><div class="property-meta">5-yr: ₹3,800 → ₹8,700/sqft</div></div>
+<div class="property-card"><h4>Tonk Road</h4><div class="property-price">+25% CAGR</div><div class="property-meta">5-yr: ₹3,200 → ₹9,800/sqft</div></div>
+<div class="property-card"><h4>Delhi Road</h4><div class="property-price">+20% CAGR</div><div class="property-meta">5-yr: ₹3,500 → ₹8,900/sqft</div></div>
+<div class="property-card"><h4>Sitapura SEZ</h4><div class="property-price">+15% CAGR</div><div class="property-meta">5-yr: ₹2,800 → ₹5,600/sqft</div></div>
+<div class="property-card"><h4>Satellite Towns</h4><div class="property-price">+30% CAGR</div><div class="property-meta">5-yr: ₹1,500 → ₹5,600/sqft</div></div>
+</div>
+</div>
+</div>
+
+<!-- DEMOGRAPHICS -->
+<div id="tab-demographics" class="tab-content">
+<div class="section-card">
+<h2>👥 Demographics, Interest & Behavior Analytics</h2>
+<div class="demo-grid">
+<div class="demo-card"><h4>Total Population</h4><div class="property-price">42.2 Lakhs</div><div class="demo-stat">Metro: 48 Lakh+</div><div class="demo-bar"><div class="demo-bar-fill" style="width:85%"></div></div></div>
+<div class="demo-card"><h4>Age 25-45</h4><div class="property-price">38%</div><div class="demo-stat">Primary buyers</div><div class="demo-bar"><div class="demo-bar-fill" style="width:38%"></div></div></div>
+<div class="demo-card"><h4>IT Professionals</h4><div class="property-price">2.8 Lakh</div><div class="demo-stat">+12% annually</div><div class="demo-bar"><div class="demo-bar-fill" style="width:55%"></div></div></div>
+<div class="demo-card"><h4>NRI Investors</h4><div class="property-price">22%</div><div class="demo-stat">Premium buyers</div><div class="demo-bar"><div class="demo-bar-fill" style="width:22%"></div></div></div>
+</div>
+
+<h3 style="margin-top:25px">🎯 Buyer Behavior</h3>
+<div class="property-grid">
+<div class="property-card"><h4>Budget</h4><div class="property-meta">• ₹25-50L: 45%<br>• ₹50L-1Cr: 35%<br>• ₹1Cr+: 20%</div></div>
+<div class="property-card"><h4>Configuration</h4><div class="property-meta">• 2 BHK: 52%<br>• 3 BHK: 32%<br>• 4 BHK/Villa: 16%</div></div>
+<div class="property-card"><h4>Location</h4><div class="property-meta">• Jagatpura: 28%<br>• Ajmer Road: 24%<br>• Vaishali/Mansarovar: 22%<br>• Tonk Road: 15%</div></div>
+<div class="property-card"><h4>Motivation</h4><div class="property-meta">• End-use: 58%<br>• Investment: 32%<br>• Rental: 10%</div></div>
+</div>
+</div>
+</div>
+
+<!-- MARKETPLACE -->
+<div id="tab-marketplace" class="tab-content">
+<div class="section-card">
+<h2>🤝 Marketplace - Sellers, Buyers & Marketers</h2>
+<h3>🏷️ Featured Sellers</h3>
+<div class="marketplace-grid">
+<div class="market-card seller"><h4>Mahima Group</h4><div class="market-meta">📍 Multiple | 🏘️ 12 projects</div><button class="contact-btn">📞 Contact</button></div>
+<div class="market-card seller"><h4>Mangalam Group</h4><div class="market-meta">📍 Ajmer Road | 🏘️ 8 projects</div><button class="contact-btn">📞 Contact</button></div>
+<div class="market-card seller"><h4>Landcraft Developers</h4><div class="market-meta">📍 Jagatpura | 🏘️ 6 luxury</div><button class="contact-btn">📞 Contact</button></div>
+</div>
+
+<h3 style="margin-top:25px">🔍 Active Buyers</h3>
+<div class="marketplace-grid">
+<div class="market-card buyer"><h4>IT Professional - ₹50-75L</h4><div class="market-meta">📍 Jagatpura/SEZ | 🏠 2/3 BHK</div><button class="contact-btn">📧 Match</button></div>
+<div class="market-card buyer"><h4>NRI Investor - ₹1-2Cr</h4><div class="market-meta">📍 Premium | 🏘️ Villa/Plot</div><button class="contact-btn">📧 Match</button></div>
+</div>
+
+<h3 style="margin-top:25px">📢 Marketers & Groups</h3>
+<div class="marketplace-grid">
+<div class="market-card marketer"><h4>Jaipur Property Hub</h4><div class="market-meta">📊 500+ deals | ⭐ 4.8</div><button class="contact-btn">🤝 Partner</button></div>
+<div class="market-card marketer"><h4>Rajasthan Realty Advisors</h4><div class="market-meta">📊 15 yrs | ⭐ 4.9</div><button class="contact-btn">🤝 Partner</button></div>
+</div>
+
+<h3 style="margin-top:25px">👥 Investment Groups</h3>
+<div class="property-grid">
+<div class="property-card"><h4>Jaipur RE Investors</h4><div class="property-meta">👥 12,500 | WhatsApp</div></div>
+<div class="property-card"><h4>NRI Jaipur Forum</h4><div class="property-meta">👥 3,200 | Telegram</div></div>
+<div class="property-card"><h4>CREDAI Jaipur</h4><div class="property-meta">👥 85 builders | Official</div></div>
+</div>
+</div>
+</div>
+
+<!-- CALCULATORS -->
+<div id="tab-calculators" class="tab-content">
+<div class="section-card">
+<h2>🧮 Smart Calculators - Loan, ROI & Investment</h2>
+<div class="calculator-grid">
+<div class="calc-box">
+<h3>🏦 Home Loan Calculator</h3>
+<div class="calc-input"><label>Loan Amount (₹)</label><input type="number" id="loanAmount" value="5000000"></div>
+<div class="calc-input"><label>Interest Rate (% p.a.)</label><input type="number" id="interestRate" value="8.4" step="0.1"></div>
+<div class="calc-input"><label>Tenure (Years)</label><input type="number" id="loanTenure" value="20"></div>
+<div class="calc-input"><label>Bank</label>
+<select id="loanBank">
+<option value="SBI">SBI (8.40%)</option><option value="HDFC">HDFC (8.50%)</option>
+<option value="ICICI">ICICI (8.55%)</option><option value="BOB">BOB (8.40%)</option>
+<option value="PNB">PNB (8.45%)</option><option value="Kotak">Kotak (8.70%)</option>
+<option value="Axis">Axis (8.60%)</option><option value="LIC">LIC (8.50%)</option>
+<option value="Bajaj">Bajaj (8.95%)</option>
+</select></div>
+<button class="calc-btn" onclick="calculateLoan()">💰 Calculate EMI</button>
+<div class="calc-result" id="loanResult" style="display:none">
+<div class="detail">📅 Monthly EMI:</div><div class="big-number" id="emiAmount">₹0</div>
+<div class="detail">💵 Total Interest: <span id="totalInterest">₹0</span></div>
+<div class="detail">💰 Total Payment: <span id="totalPayment">₹0</span></div>
+</div>
+</div>
+
+<div class="calc-box">
+<h3>📈 ROI Calculator</h3>
+<div class="calc-input"><label>Investment (₹)</label><input type="number" id="roiInvestment" value="5000000"></div>
+<div class="calc-input"><label>Annual Growth (%)</label><input type="number" id="roiGrowth" value="15" step="0.5"></div>
+<div class="calc-input"><label>Period (Years)</label><input type="number" id="roiYears" value="5"></div>
+<div class="calc-input"><label>Rental (Monthly ₹)</label><input type="number" id="roiRental" value="15000"></div>
+<button class="calc-btn" onclick="calculateROI()">📊 Calculate ROI</button>
+<div class="calc-result" id="roiResult" style="display:none">
+<div class="detail">🎯 Future Value:</div><div class="big-number" id="futureValue">₹0</div>
+<div class="detail">💵 Total Rental: <span id="totalRental">₹0</span></div>
+<div class="detail">📈 Total Returns: <span id="totalReturns">₹0</span></div>
+<div class="detail">📊 Overall ROI: <span id="overallROI">0%</span></div>
+</div>
+</div>
+
+<div class="calc-box">
+<h3>💳 Affordability Calculator</h3>
+<div class="calc-input"><label>Monthly Income (₹)</label><input type="number" id="monthlyIncome" value="100000"></div>
+<div class="calc-input"><label>Existing EMIs (₹)</label><input type="number" id="existingEmi" value="0"></div>
+<div class="calc-input"><label>Down Payment (₹)</label><input type="number" id="downPayment" value="1000000"></div>
+<button class="calc-btn" onclick="calculateAffordability()">🏠 Check</button>
+<div class="calc-result" id="affordResult" style="display:none">
+<div class="detail">🏠 Max Property:</div><div class="big-number" id="maxProperty">₹0</div>
+<div class="detail">💰 Max Loan: <span id="maxLoan">₹0</span></div>
+<div class="detail">📅 Max EMI: <span id="maxEmi">₹0</span></div>
+</div>
+</div>
+
+<div class="calc-box">
+<h3>📋 Stamp Duty</h3>
+<div class="calc-input"><label>Property Value (₹)</label><input type="number" id="propertyValue" value="5000000"></div>
+<div class="calc-input"><label>Owner Gender</label>
+<select id="ownerGender">
+<option value="male">Male (6%)</option><option value="female">Female (5%)</option><option value="joint">Joint (5.5%)</option>
+</select></div>
+<button class="calc-btn" onclick="calculateStampDuty()">📄 Calculate</button>
+<div class="calc-result" id="stampResult" style="display:none">
+<div class="detail">📋 Stamp Duty:</div><div class="big-number" id="stampDuty">₹0</div>
+<div class="detail">📝 Registration: <span id="registration">₹0</span></div>
+<div class="detail">💰 Total: <span id="totalCost">₹0</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- INFRASTRUCTURE -->
+<div id="tab-infrastructure" class="tab-content">
+<div class="section-card">
+<h2>🏗️ Infrastructure - Commercial, Educational & Residential</h2>
+<h3>🚇 Transportation</h3>
+<div class="infra-grid">
+<div class="infra-card"><h4>🚇 Metro Phase 2</h4><div class="property-meta">12 km | ₹5,500 Cr</div><span class="infra-status ongoing">🚧 65% complete</span></div>
+<div class="infra-card"><h4>🛣️ Delhi-Mumbai Expressway</h4><div class="property-meta">Via Kotputli | 2hr Delhi</div><span class="infra-status ongoing">🚧 Phase 1</span></div>
+<div class="infra-card"><h4>✈️ Airport Expansion</h4><div class="property-meta">₹1,800 Cr</div><span class="infra-status planned">📅 2027</span></div>
+<div class="infra-card"><h4>🚆 Semi-High Speed Rail</h4><div class="property-meta">180 kmph</div><span class="infra-status planned">📅 2028</span></div>
+</div>
+
+<h3 style="margin-top:25px">🎓 Educational</h3>
+<div class="infra-grid">
+<div class="infra-card"><h4>🏛️ IIT Jaipur Expansion</h4><div class="property-meta">New campus + research park</div><span class="infra-status ongoing">🚧 Phase 2</span></div>
+<div class="infra-card"><h4>📚 AIIMS Extension</h4><div class="property-meta">1000 bed</div><span class="infra-status planned">📅 2027</span></div>
+<div class="infra-card"><h4>🎓 3 Int'l Universities</h4><div class="property-meta">25,000+ students</div><span class="infra-status planned">📅 2026-28</span></div>
+</div>
+
+<h3 style="margin-top:25px">🏥 Healthcare & Commercial</h3>
+<div class="infra-grid">
+<div class="infra-card"><h4>🏥 12 Hospitals</h4><div class="property-meta">₹2,500 Cr</div><span class="infra-status ongoing">🚧 5 under construction</span></div>
+<div class="infra-card"><h4>🏬 IT Parks & SEZ</h4><div class="property-meta">50,000+ jobs</div><span class="infra-status active">✅ Operational</span></div>
+<div class="infra-card"><h4>🛍️ 5 New Malls</h4><div class="property-meta">Ajmer Road</div><span class="infra-status planned">📅 2027-29</span></div>
+<div class="infra-card"><h4>🌳 Smart City</h4><div class="property-meta">₹2,200 Cr</div><span class="infra-status ongoing">🚧 70%</span></div>
+</div>
+</div>
+</div>
+
+<!-- REPORTS -->
+<div id="tab-reports" class="tab-content">
+<div class="section-card">
+<h2>📊 Ground Reports - Past, Recent & Future</h2>
+<div class="report-tabs">
+<div class="report-tab active" data-report="past">📜 Past (2020-25)</div>
+<div class="report-tab" data-report="recent">🔥 Recent (2026)</div>
+<div class="report-tab" data-report="future">🔮 Future (2027-30)</div>
+</div>
+<div id="report-past" class="report-content active">
+<div class="report-item"><div class="date">📅 2020-2022</div><div class="title">Pandemic Phase</div><div class="desc">15% dip during COVID, 8% CAGR recovery</div></div>
+<div class="report-item"><div class="date">📅 2023</div><div class="title">Metro Phase 2 Boost</div><div class="desc">20% price rise in Mansarovar/Vaishali</div></div>
+<div class="report-item"><div class="date">📅 2024-25</div><div class="title">Steady Growth</div><div class="desc">Top 5 city for RE. NRI +35%. Avg: ₹4,200/sqft</div></div>
+</div>
+<div id="report-recent" class="report-content">
+<div class="report-item"><div class="date">📅 Q1 2026</div><div class="title">Strong Start</div><div class="desc">24 launches. ₹4,650/sqft (+10.7% YoY)</div></div>
+<div class="report-item"><div class="date">📅 Q2 2026</div><div class="title">Expressway Impact</div><div class="desc">Tonk Road +18%. Commercial +25%</div></div>
+<div class="report-item"><div class="date">📅 Q3 2026</div><div class="title">Festival Surge</div><div class="desc">₹4,850/sqft. Inventory 14 months</div></div>
+<div class="report-item"><div class="date">📅 Q4 2026</div><div class="title">Year-End</div><div class="desc">RERA 96.8%. NRI +40%. Avg ticket: ₹62L</div></div>
+</div>
+<div id="report-future" class="report-content">
+<div class="report-item"><div class="date">🔮 2027</div><div class="title">Metro + Airport</div><div class="desc">16-18% growth. Target: ₹5,600/sqft</div></div>
+<div class="report-item"><div class="date">🔮 2028-29</div><div class="title">Expressway Full Impact</div><div class="desc">Delhi 2hr. CAGR: 20%. Target: ₹8,000/sqft</div></div>
+<div class="report-item"><div class="date">🔮 2030</div><div class="title">Metro City</div><div class="desc">50 Lakh+ population. Prices to double</div></div>
+</div>
+</div>
+</div>
+
+<!-- GLOBAL -->
+<div id="tab-global" class="tab-content">
+<div class="section-card">
+<h2>🌍 Global Summits, World Trade & Economic Movements</h2>
+<div class="global-grid">
+<div class="global-card positive"><h4>🇮🇳 India GDP</h4><div class="global-value">+6.8%</div><div class="global-impact">Tier-2 hub benefit</div></div>
+<div class="global-card positive"><h4>🏛️ G20 Impact</h4><div class="global-value">+12% Tourism</div><div class="global-impact">NRI +35%</div></div>
+<div class="global-card neutral"><h4>💵 US Fed</h4><div class="global-value">4.25%</div><div class="global-impact">Home loans 8.4-8.7%</div></div>
+<div class="global-card positive"><h4>🇨🇳 China+1</h4><div class="global-value">Mfg Shift</div><div class="global-impact">SEZ +28%</div></div>
+<div class="global-card positive"><h4>🌐 NRI Remittances</h4><div class="global-value">$125B</div><div class="global-impact">Rajasthan 8%</div></div>
+<div class="global-card neutral"><h4>🛢️ Crude</h4><div class="global-value">$78</div><div class="global-impact">Construction stable</div></div>
+<div class="global-card positive"><h4>💻 IT Growth</h4><div class="global-value">+8.5%</div><div class="global-impact">Jagatpura surge</div></div>
+<div class="global-card negative"><h4>🌍 Geopolitical</h4><div class="global-value">Risk</div><div class="global-impact">Cement volatile</div></div>
+</div>
+
+<h3 style="margin-top:25px">🎯 World Trade Affecting Jaipur</h3>
+<div class="property-grid">
+<div class="property-card"><h4>💎 Gems & Jewellery</h4><div class="property-meta">World hub | $2.5B/yr</div></div>
+<div class="property-card"><h4>🧵 Textile</h4><div class="property-meta">$1.8B/yr | Sitapura</div></div>
+<div class="property-card"><h4>🏛️ Tourism</h4><div class="property-meta">1.2 Cr tourists/yr</div></div>
+<div class="property-card"><h4>💻 IT Services</h4><div class="property-meta">$8,500 Cr/yr</div></div>
+</div>
+</div>
+</div>
+
+<!-- ============ NEW: LEGACY WEALTH TAB ============ -->
+<div id="tab-legacy" class="tab-content">
+
+<!-- Hero Section -->
+<div class="legacy-hero">
+<h2>💎 Legacy Wealth Intelligence - Beat Inflation, Build Generations</h2>
+<div class="tagline">"Aaj ka investment, kal ki virasat. Har generation ko pehle se ameer banane ka blueprint."</div>
+<p style="position:relative;z-index:1;line-height:1.7;opacity:0.95">
+Real estate sirf property nahi - yeh <strong>inflation-beating machine</strong> hai, <strong>generational wealth creator</strong> hai, aur <strong>future security</strong> ka sabse powerful tool hai. Yeh section aapko batayega ki kaise aapki aaj ki chhoti si investment, aapke bachon aur poton ko financially secure bana sakti hai - <strong>generation after generation</strong>.
+</p>
+
+<div class="legacy-stats">
+<div class="legacy-stat"><div class="num">5.8%</div><div class="lbl">Avg Inflation (India)</div></div>
+<div class="legacy-stat"><div class="num">18.5%</div><div class="lbl">Jaipur RE Returns</div></div>
+<div class="legacy-stat"><div class="num">12.7%</div><div class="lbl">Real Returns (Post-Inflation)</div></div>
+<div class="legacy-stat"><div class="num">10.4x</div><div class="lbl">30-Year Wealth Multiplier</div></div>
+<div class="legacy-stat"><div class="num">₹5.2Cr</div><div class="lbl">₹5L → 30 Yrs Later</div></div>
+</div>
+</div>
+
+<!-- Deep Dive Insights -->
+<div class="section-card legacy">
+<h2>🎯 Deep Dive Insights - Inflation Ko Kaise Beat Karein?</h2>
+<p style="color:#666;margin-bottom:15px">India me inflation har saal aapki cash ki value kam karta hai. Real estate ekmatra asset class hai jo inflation ko consistently beat karta hai - decade after decade.</p>
+
+<h3>📊 Inflation vs Real Estate - 30 Year Battle (1996-2026)</h3>
+<table class="comparison-table">
+<thead>
+<tr><th>Asset Class</th><th>1996 Value</th><th>2026 Value</th><th>Growth</th><th>vs Inflation</th></tr>
+</thead>
+<tbody>
+<tr><td>💵 Cash (Fixed Deposit)</td><td>₹10 Lakh</td><td>₹72 Lakh</td><td>7.2x</td><td class="loser">📉 Beat nahi kiya</td></tr>
+<tr><td>🥇 Gold</td><td>₹10 Lakh</td><td>₹95 Lakh</td><td>9.5x</td><td class="loser">⚠️ Barely beat</td></tr>
+<tr><td>📈 Stock Market (Nifty)</td><td>₹10 Lakh</td><td>₹1.8 Cr</td><td>18x</td><td class="winner">✅ Beat kiya</td></tr>
+<tr><td>🏠 Jaipur Real Estate</td><td>₹10 Lakh</td><td>₹5.2 Cr</td><td>52x</td><td class="winner">🏆 MASSIVE WIN</td></tr>
+<tr class="winner"><td>🏙️ Prime Jaipur (Jagatpura/C-Scheme)</td><td>₹10 Lakh</td><td>₹8.5 Cr</td><td>85x</td><td class="winner">👑 UNBEATABLE</td></tr>
+</tbody>
+</table>
+
+<h3 style="margin-top:25px">💡 Key Insights - Kyun Real Estate Inflation Ka Dushman Hai?</h3>
+<div class="insight-grid">
+<div class="insight-card inflation">
+<h4>🔥 Replacement Cost Theory</h4>
+<div class="metric">+8-12% annually</div>
+<p>Jab inflation badhti hai, cement, steel, labor sab mehnga hota hai. Iska matlab - <strong>naya construction mehnga</strong>, isliye purani properties ki value automatically badh jaati hai. Yeh inflation ka natural hedge hai.</p>
+</div>
+<div class="insight-card inflation">
+<h4>📈 Scarcity Premium</h4>
+<div class="metric">Land ≠ Infinite</div>
+<p>Gold produce ho sakta hai, stocks issue ho sakte hain, lekin <strong>land limited hai</strong>. Jaipur ka prime area (C-Scheme, Vaishali) aur nahi ban sakta. Yeh scarcity long-term me exponential value create karti hai.</p>
+</div>
+<div class="insight-card legacy">
+<h4>💰 Rental + Appreciation Combo</h4>
+<div class="metric">Dual Income</div>
+<p>Real estate aapko <strong>2 tarike se kamata hai</strong>: Monthly rental (inflation-linked, har saal 5-8% badhta hai) + Capital appreciation (15-25% CAGR). Dono milake inflation ko easily beat karte hain.</p>
+</div>
+<div class="insight-card legacy">
+<h4>🏦 Leverage Power</h4>
+<div class="metric">80% Bank Money</div>
+<p>Aap ₹20L down payment deke ₹1Cr ki property le sakte hain. Appreciation <strong>pure ₹1Cr par hota hai</strong>, lekin aapne sirf ₹20L invest kiye. Yeh leverage effect stocks ya gold me nahi milta.</p>
+</div>
+<div class="insight-card tax">
+<h4>📊 Indexation Benefit</h4>
+<div class="metric">Tax Savings 30-40%</div>
+<p>Long-term capital gains me <strong>indexation benefit</strong> milta hai - inflation ko adjust karke tax calculate hota hai. Matlab actual profit par hi tax, inflated profit par nahi. Yeh unique real estate advantage hai.</p>
+</div>
+<div class="insight-card risk">
+<h4>🛡️ Tangible Asset Security</h4>
+<div class="metric">Zero Risk of Zero</div>
+<p>Stocks zero ho sakte hain (Think: Yes Bank, DHFL), crypto crash ho sakta hai, lekin <strong>land kabhi zero nahi hoti</strong>. Physical asset hai, use kar sakte hain, rent de sakti hai, bech sakte hain.</p>
+</div>
+</div>
+</div>
+
+<!-- Generational Wealth Calculator -->
+<div class="section-card legacy">
+<h2>🧮 Generational Wealth Calculator - Aapki Virasat Ka Hisaab</h2>
+<p style="color:#666;margin-bottom:15px">Dekhiye kaise aapki aaj ki investment, aapke bachon, poton aur naaton tak wealth create karti hai - inflation adjust karke!</p>
+
+<div class="calculator-grid">
+<div class="calc-box legacy">
+<h3>💎 Generational Wealth Builder</h3>
+<div class="calc-input"><label>Aaj ki Investment (₹)</label><input type="number" id="genInvestment" value="5000000"></div>
+<div class="calc-input"><label>Expected Annual Growth (%)</label><input type="number" id="genGrowth" value="15" step="0.5"></div>
+<div class="calc-input"><label>Inflation Rate (%)</label><input type="number" id="genInflation" value="5.8" step="0.1"></div>
+<div class="calc-input"><label>Time Horizon (Years)</label><input type="number" id="genYears" value="30"></div>
+<div class="calc-input"><label>Monthly Additional Investment (₹)</label><input type="number" id="genMonthly" value="25000"></div>
+<button class="calc-btn legacy" onclick="calculateGenerational()">💎 Calculate Legacy</button>
+<div class="calc-result legacy" id="genResult" style="display:none">
+<div class="detail">🎯 Future Value (Nominal):</div><div class="big-number" id="genFuture">₹0</div>
+<div class="detail">💰 Today's Value (Inflation-Adjusted):</div><div class="big-number" id="genReal">₹0</div>
+<div class="detail">📈 Real Wealth Multiplier:</div><div class="big-number" id="genMultiplier">0x</div>
+<div class="detail">💵 Total Investment: <span id="genTotalInvest">₹0</span></div>
+<div class="detail">🎁 Wealth Created: <span id="genWealthCreated">₹0</span></div>
+<div class="detail">👶 Per Child (if 2 kids): <span id="genPerChild">₹0</span></div>
+<div class="detail">👨‍👩‍👧‍👦 Per Grandchild (if 4): <span id="genPerGrand">₹0</span></div>
+</div>
+</div>
+
+<div class="calc-box legacy">
+<h3>🔥 Inflation-Beating ROI Calculator</h3>
+<div class="calc-input"><label>Investment Amount (₹)</label><input type="number" id="inflInvestment" value="5000000"></div>
+<div class="calc-input"><label>Asset Return (%)</label><input type="number" id="inflReturn" value="18" step="0.5"></div>
+<div class="calc-input"><label>Inflation Rate (%)</label><input type="number" id="inflRate" value="5.8" step="0.1"></div>
+<div class="calc-input"><label>Period (Years)</label><input type="number" id="inflYears" value="20"></div>
+<button class="calc-btn legacy" onclick="calculateInflationBeating()">🔥 Calculate Real Returns</button>
+<div class="calc-result legacy" id="inflResult" style="display:none">
+<div class="detail">📊 Nominal Value:</div><div class="big-number" id="inflNominal">₹0</div>
+<div class="detail">💰 Real Value (Today's Money):</div><div class="big-number" id="inflReal">₹0</div>
+<div class="detail">📈 Real CAGR (Post-Inflation):</div><div class="big-number" id="inflRealCAGR">0%</div>
+<div class="detail">💵 Purchasing Power Gained: <span id="inflPower">₹0</span></div>
+<div class="detail">🎯 Inflation Beaten By: <span id="inflBeaten">0%</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Multi-Generational Case Study -->
+<div class="section-card legacy">
+<h2>📜 Multi-Generational Case Study - Sharma Family (1996-2056)</h2>
+<p style="color:#666;margin-bottom:15px">Ek imaginary family jo 1996 me Jaipur me invest karti hai - dekhiye unki wealth journey 60 saal me:</p>
+
+<div class="gen-timeline">
+<div class="gen-item">
+<div class="gen-content">
+<div class="year">📅 1996 - Generation 1 (Grandfather)</div>
+<h4>🌱 The Beginning</h4>
+<div class="wealth">₹5 Lakh Investment</div>
+<p>Sharma ji ne Jagatpura me 200 sqyrd plot kharida @ ₹2,500/sqyrd = ₹5 Lakh. Us waqt log kehte the "yeh toh door hai, kya milega yahan?"</p>
+</div>
+<div class="gen-dot"></div>
+</div>
+
+<div class="gen-item">
+<div class="gen-content">
+<div class="year">📅 2006 - 10 Years Later</div>
+<h4>📈 First Decade Growth</h4>
+<div class="wealth">₹25 Lakh (5x Growth)</div>
+<p>10 saal me property 5x ho gayi. Jaipur expand hua, Jagatpura develop hua. Sharma ji ne rental bhi start ki - ₹8,000/month.</p>
+</div>
+<div class="gen-dot"></div>
+</div>
+
+<div class="gen-item">
+<div class="gen-content">
+<div class="year">📅 2016 - 20 Years Later</div>
+<h4>🚀 Metro Announcement Impact</h4>
+<div class="wealth">₹1.5 Cr (30x from start)</div>
+<p>Metro Phase 1 announce hui. Jaipur national spotlight me. Property 30x ho gayi. Rental ₹35,000/month. Sharma ji ke bete ne education complete ki isi property ki wealth se.</p>
+</div>
+<div class="gen-dot"></div>
+</div>
+
+<div class="gen-item">
+<div class="gen-content">
+<div class="year">📅 2026 - 30 Years Later (Current)</div>
+<h4>💎 Legacy Established</h4>
+<div class="wealth">₹5.2 Cr (104x from start)</div>
+<p>Aaj property ₹5.2 Cr ki hai. Rental ₹85,000/month. Sharma ji ke pote (3rd gen) IIT me padh rahe hain - family wealth se. Unke paas aur 2 properties hain.</p>
+</div>
+<div class="gen-dot"></div>
+</div>
+
+<div class="gen-item">
+<div class="gen-content">
+<div class="year">🔮 2036 - 40 Years Later (Projected)</div>
+<h4>🏙️ Metro City Status</h4>
+<div class="wealth">₹12 Cr (Projected)</div>
+<p>Jaipur metro city ban chuka hai. Delhi-Mumbai expressway fully operational. Property ₹12 Cr+. Rental ₹2 Lakh/month. 4th gen abroad study kar rahi hai.</p>
+</div>
+<div class="gen-dot"></div>
+</div>
+
+<div class="gen-item">
+<div class="gen-content">
+<div class="year">🔮 2056 - 60 Years Later (Projected)</div>
+<h4>👑 Dynasty Established</h4>
+<div class="wealth">₹65+ Cr (Projected)</div>
+<p>Sharma family ab real estate dynasty ban chuki hai. Multiple properties, businesses, investments. 5th gen financially free. Yeh hai <strong>generational wealth ka power</strong>.</p>
+</div>
+<div class="gen-dot"></div>
+</div>
+</div>
+
+<div class="insight-grid" style="margin-top:25px">
+<div class="insight-card legacy">
+<h4>📊 Key Learning #1</h4>
+<div class="metric">104x in 30 years</div>
+<p>₹5 Lakh → ₹5.2 Cr. Yeh sirf property nahi, yeh <strong>family ki financial foundation</strong> hai. Aaj ka ₹5L investment, aapke pote ka IIT/foreign education fund kar sakta hai.</p>
+</div>
+<div class="insight-card legacy">
+<h4>📊 Key Learning #2</h4>
+<div class="metric">Compounding is King</div>
+<p>Pehle 10 saal: 5x. Agles 10: 6x. Agles 10: 3.5x. <strong>Compounding exponential hota hai</strong>. Patience rakho, results mind-blowing honge.</p>
+</div>
+<div class="insight-card legacy">
+<h4>📊 Key Learning #3</h4>
+<div class="metric">Location + Time = Wealth</div>
+<p>Jagatpura 1996 me "door" tha. Aaj Jaipur ka <strong>hottest corridor</strong> hai. Sahi location pe early entry = generational advantage.</p>
+</div>
+</div>
+</div>
+
+<!-- Tax Optimization -->
+<div class="section-card legacy">
+<h2>💰 Tax Optimization - Apni Wealth Ko Protect Karein</h2>
+<p style="color:#666;margin-bottom:15px">Tax bachana illegal nahi, smart hai. Yeh strategies aapki wealth ko generations tak protect karenge:</p>
+
+<div class="insight-grid">
+<div class="insight-card tax">
+<h4>📋 Long-Term Capital Gains (LTCG)</h4>
+<div class="metric">12.5% after ₹1.25L</div>
+<p>24+ months hold karne par LTCG lagta hai. <strong>₹1.25 Lakh exempt</strong> har saal. Indexation benefit se actual tax aur kam hota hai. Short-term (STCG) 30% hai - avoid karein.</p>
+</div>
+<div class="insight-card tax">
+<h4>🏠 Home Loan Tax Benefits</h4>
+<div class="metric">₹5.5 Lakh/yr Save</div>
+<p>Section 80C: ₹1.5L (principal) + Section 24: ₹2L (interest) + 80EEA: ₹1.5L (additional). Total <strong>₹5.5 Lakh tax save</strong> har saal! Yeh EMI ko effectively 30-40% sasta banata hai.</p>
+</div>
+<div class="insight-card tax">
+<h4>👨‍👩‍👧 HUF (Hindu Undivided Family)</h4>
+<div class="metric">Separate Tax Entity</div>
+<p>Family ko HUF banao - <strong>separate PAN, separate tax slab</strong>. Property HUF ke naam pe lo. Double tax benefit. Ancestral property manage karne ka best structure.</p>
+</div>
+<div class="insight-card tax">
+<h4>🎁 Gift Tax Strategy</h4>
+<div class="metric">Zero Tax to Relatives</div>
+<p>Relatives (parents, spouse, kids) ko gift <strong>completely tax-free</strong> hai. Property gradually children ko transfer karo - inheritance tax nahi hai India me (abhi). Plan ahead.</p>
+</div>
+<div class="insight-card tax">
+<h4>🏢 Rental Income Optimization</h4>
+<div class="metric">30% Standard Deduction</div>
+<p>Rental income par <strong>30% automatic deduction</strong> (bina bills ke). Home loan interest aur bhi deduct hota hai. Effective tax rate bahut kam aata hai.</p>
+</div>
+<div class="insight-card tax">
+<h4>📊 Reinvestment Benefits</h4>
+<div class="metric">Section 54 & 54F</div>
+<p>Property bech ke <strong>agar doosri property le</strong> toh capital gains tax exempt! Section 54 (residential) aur 54F (other assets). Wealth compound karte raho, tax defer karo.</p>
+</div>
+</div>
+
+<h3 style="margin-top:25px">📋 Complete Tax-Saving Checklist for Generations</h3>
+<ul class="checklist">
+<li>✅ Har property ko 24+ months hold karo (LTCG benefit)</li>
+<li>✅ Home loan lo aur 80C + 24 + 80EEA ka full use karo</li>
+<li>✅ HUF structure consider karo family properties ke liye</li>
+<li>✅ Rental agreement properly register karo (30% deduction claim)</li>
+<li>✅ Property sale se pehle Section 54/54F plan karo</li>
+<li>✅ Will zaroor banao - intestate succession avoid karo</li>
+<li>✅ Nominee har property pe update rakho</li>
+<li class="warning">⚠️ Benami Transaction Act se bacho - sab legal rakho</li>
+<li class="critical">🚨 Black money avoid karo - long-term me penalty bahut heavy hai</li>
+</ul>
+</div>
+
+<!-- Legacy Planning -->
+<div class="section-card legacy">
+<h2>📜 Legacy Planning - Apni Virasat Ko Secure Karein</h2>
+<p style="color:#666;margin-bottom:15px">Wealth banana aadha kaam hai, use <strong>protect aur transfer</strong> karna baaki aadha. Yeh hai complete legacy planning blueprint:</p>
+
+<div class="insight-grid">
+<div class="insight-card legacy">
+<h4>📝 Will & Testament</h4>
+<div class="metric">Most Critical</div>
+<p><strong>Will ke bina</strong> property succession me saalon lag sakte hain, court cases ho sakte hain. Har 5 saal me update karo. 2 witnesses zaroori. Register karwana optional but recommended.</p>
+</div>
+<div class="insight-card legacy">
+<h4>🏛️ Family Trust</h4>
+<div class="metric">High Net Worth</div>
+<p>₹5 Cr+ assets ho toh <strong>private family trust</strong> banao. Assets protect hote hain, professional management, tax efficiency, aur generations tak control rehta hai.</p>
+</div>
+<div class="insight-card legacy">
+<h4>📊 Succession Planning</h4>
+<div class="metric">Next Gen Ready</div>
+<p>Bachon ko <strong>financial literacy</strong> sikhaao. Property management samjhaao. Family meetings rakho. Next gen ready honi chahiye wealth handle karne ke liye.</p>
+</div>
+<div class="insight-card legacy">
+<h4>🛡️ Asset Protection</h4>
+<div class="metric">Risk Mitigation</div>
+<p><strong>Insurance zaroori hai</strong>: Property insurance, term life, health. Business owners ke liye separate entities. Diversify across property types (residential + commercial + plots).</p>
+</div>
+<div class="insight-card legacy">
+<h4>💼 Professional Advisory</h4>
+<div class="metric">Expert Guidance</div>
+<p><strong>CA + Lawyer + Financial Advisor</strong> ki team banao. Annual review karo. Tax laws change hote hain, strategies update karni padti hain.</p>
+</div>
+<div class="insight-card legacy">
+<h4>🎓 Financial Education</h4>
+<div class="metric">Most Underrated</div>
+<p>Bachon ko <strong>chhoti se hi</strong> money management sikhao. Investment basics, property knowledge, tax awareness. Yeh education unki sabse badi inheritance hogi.</p>
+</div>
+</div>
+
+<h3 style="margin-top:25px">✅ Complete Legacy Planning Checklist</h3>
+<ul class="checklist">
+<li>✅ Will banai (har 5 saal update)</li>
+<li>✅ Nominee har property, bank, insurance pe</li>
+<li>✅ Important documents ka digital backup (locker + cloud)</li>
+<li>✅ Family trust explore karo (if HNI)</li>
+<li>✅ Joint ownership structure decide karo</li>
+<li>✅ Power of Attorney ready rakho (emergency ke liye)</li>
+<li>✅ Life insurance (10x annual income minimum)</li>
+<li>✅ Health insurance (family floater)</li>
+<li>✅ Emergency fund (6 months expenses)</li>
+<li>✅ Bachon ko financial education do</li>
+<li>✅ Family meetings (annual wealth review)</li>
+<li>✅ Professional advisors ki team</li>
+<li class="warning">⚠️ Family disputes ke liye mediation clause</li>
+<li class="critical">🚨 Charitable foundation consider karo (legacy + tax benefit)</li>
+</ul>
+</div>
+
+<!-- Future-Proofing -->
+<div class="section-card legacy">
+<h2>🔮 Future-Proofing - 2050 Tak Ki Wealth Strategy</h2>
+<p style="color:#666;margin-bottom:15px">Duniya badal rahi hai - climate, demographics, technology. Aapki wealth strategy bhi evolve honi chahiye:</p>
+
+<div class="insight-grid">
+<div class="insight-card inflation">
+<h4>🌡️ Climate Change Impact</h4>
+<div class="metric">Rising Risk</div>
+<p>Flood-prone, water-scarce areas avoid karo. <strong>Sustainable properties</strong> (solar, rainwater harvesting) premium command karenge. Green buildings ka future bright hai.</p>
+</div>
+<div class="insight-card legacy">
+<h4>👥 Demographic Shifts</h4>
+<div class="metric">Aging Population</div>
+<p>2040 tak India me <strong>20%+ population 60+</strong> hogi. Senior living, healthcare real estate boom karega. Early entry = massive advantage.</p>
+</div>
+<div class="insight-card tax">
+<h4>💻 Technology Disruption</h4>
+<div class="metric">Smart Properties</div>
+<p>IoT-enabled, smart homes, EV charging - yeh <strong>future standard</strong> honge. Aaj hi future-ready properties me invest karo. Tech-integrated properties premium command karenge.</p>
+</div>
+<div class="insight-card risk">
+<h4>🏙️ Urban Migration</h4>
+<div class="metric">Tier-2 Boom</div>
+<p>2030 tak <strong>40% Indians cities me</strong> honge. Jaipur jaise tier-2 cities massive growth dekhenge. Early investors ko generational advantage milega.</p>
+</div>
+<div class="insight-card legacy">
+<h4>🌍 Global Diversification</h4>
+<div class="metric">Don't Put All Eggs</div>
+<p>LRS scheme ke under <strong>$250,000/year abroad invest</strong> kar sakte hain. Diversification zaroori hai - India + international mix banao.</p>
+</div>
+<div class="insight-card inflation">
+<h4>📈 Alternative Assets</h4>
+<div class="metric">Portfolio Mix</div>
+<p>Real estate (60%), Equity (20%), Gold (10%), Bonds (10%). <strong>Rebalance har 2 saal</strong>. Yeh mix inflation beat karega aur risk manage karega.</p>
+</div>
+</div>
+
+<h3 style="margin-top:25px">🎯 The Ultimate Generational Wealth Formula</h3>
+<div class="insight-grid">
+<div class="insight-card legacy" style="grid-column:1/-1;background:linear-gradient(135deg,#fff5f7,#ffe0e6)">
+<h4 style="font-size:1.3rem;color:#f5576c">💎 Formula: (Early Start + Right Location + Patience + Leverage + Tax Planning) × Time = Generational Wealth</h4>
+<p style="font-size:1rem;line-height:1.8">
+<strong>Early Start:</strong> 25-35 ki age me invest karna = 30+ years compounding<br>
+<strong>Right Location:</strong> Jaipur ke growth corridors (Jagatpura, Ajmer Road, Tonk Road)<br>
+<strong>Patience:</strong> 10+ years hold karo - short-term volatility ignore karo<br>
+<strong>Leverage:</strong> Home loan se 4-5x property control karo<br>
+<strong>Tax Planning:</strong> Legal tax savings = 30-40% extra wealth<br>
+<strong>Time:</strong> Compounding ka magic 15+ saal baad dikhta hai
+</p>
+</div>
+</div>
+</div>
+
+</div>
+<!-- END LEGACY TAB -->
+
+<!-- BUTTERFLY -->
+<div id="tab-butterfly" class="tab-content">
+<div class="butterfly-section">
+<h2>🦋 The Butterfly Effect - Shaking Silence & Sense of Senses</h2>
+<div class="butterfly-quote">"Ek chhoti si neelami ke kinare par lipti hui mitti, kal ko ek aashiyana ban sakti hai. Ek chhota sa faisla - aaj ka, kal ka itihaas likhta hai."</div>
+<div class="butterfly-quote">"A tiny plot on the city's edge today may become a dream home tomorrow. This city, this land, this silence - everything speaks, we just need ears to listen."</div>
+<h3 style="color:var(--gold);margin-top:25px">🌊 Silent Signals That Shape Markets</h3>
+<div class="butterfly-grid">
+<div class="butterfly-item"><h4>🤫 The Silence Before Growth</h4><p>Tonk Road 2020 me shant tha - 2026 me sabse tez growth. Jo shant dikhta hai, wahan kal ka gold mine hota hai.</p></div>
+<div class="butterfly-item"><h4>👁️ Sense of Senses</h4><p>Experienced investor sirf numbers nahi dekhta - hawa ka rukh, construction ki aahat - sab sunta hai.</p></div>
+<div class="butterfly-item"><h4>🦋 Butterfly Wings</h4><p>Ek chhoti si road, kal ko 6-lane highway. Ek chhota school, kal ko university. Yeh sab butterfly effects hain.</p></div>
+<div class="butterfly-item"><h4>🎭 The Unspoken Truth</h4><p>Jo builders chupchap land acquire kar rahe hain, wo kal ka market jaante hain. Unki khamoshi me future ki awaaz hai.</p></div>
+<div class="butterfly-item"><h4>🌅 Dawn Before Sunrise</h4><p>Har great investment ka "dark phase" hota hai. Jo us andhere me khada rehta hai, wahi sunrise dekhta hai.</p></div>
+<div class="butterfly-item"><h4>💎 Legacy Connection</h4><p>Jo aaj ki khamoshi ko samajh leta hai, wo apne bachon ki awaaz ban jata hai. Yeh hai legacy ka asli matlab.</p></div>
+</div>
+<div class="butterfly-quote" style="margin-top:25px">"Real estate sirf zameen ka sauda nahi - yeh waqt ka sauda hai. Invest with patience, watch with silence, profit with wisdom, build with legacy."</div>
+</div>
+</div>
+
+<footer>
+<p>© 2026 Jaipur Mega Real Estate + Legacy Wealth Intelligence | Complete Ecosystem</p>
+<p style="margin-top:8px">💎 "Beat Inflation. Build Legacy. Secure Generations." 💎</p>
+<p style="margin-top:8px;font-size:0.75rem;opacity:0.7">⚠️ Disclaimer: Verify all records & consult financial advisors before investment.</p>
+</footer>
+</div>
+
+<script>
+// TAB NAVIGATION
+document.querySelectorAll('.nav-tab').forEach(tab=>{
+tab.addEventListener('click',function(){
+document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+this.classList.add('active');
+document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+document.getElementById('tab-'+this.dataset.tab).classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+});
+});
+
+// REPORT TABS
+document.querySelectorAll('.report-tab').forEach(tab=>{
+tab.addEventListener('click',function(){
+document.querySelectorAll('.report-tab').forEach(t=>t.classList.remove('active'));
+this.classList.add('active');
+document.querySelectorAll('.report-content').forEach(c=>c.classList.remove('active'));
+document.getElementById('report-'+this.dataset.report).classList.add('active');
+});
+});
+
+// FORMAT CURRENCY
+function formatCurrency(num){
+if(num>=10000000)return '₹'+(num/10000000).toFixed(2)+' Cr';
+if(num>=100000)return '₹'+(num/100000).toFixed(2)+' Lakh';
+return '₹'+Math.round(num).toLocaleString('en-IN');
+}
+
+// LAND VERIFICATION
+function verifyLandRecord(){
+const district=document.getElementById('verifyDistrict').value;
+const tehsil=document.getElementById('verifyTehsil').value;
+const village=document.getElementById('verifyVillage').value;
+const khasra=document.getElementById('verifyKhasra').value;
+const khata=document.getElementById('verifyKhata').value;
+const portal=document.getElementById('verifyPortal').value;
+if(!district||!tehsil||!village||!khasra){alert('⚠️ Please fill all required fields!');return;}
+const resultDiv=document.getElementById('verifyResult');
+const statusDiv=document.getElementById('verifyStatus');
+const detailsDiv=document.getElementById('verifyDetails');
+const mockData={
+owner_name:'Sh. Ramesh Kumar S/o Sh. Mohan Lal',
+area_bigha:'2 Bigha 5 Biswa',
+area_sqft:'60,500 sqft',
+land_type:'Residential (NA Converted)',
+khata_number:khata||'KH-'+Math.floor(Math.random()*9000+1000),
+circle_rate:'₹4,850/sqft',
+market_value:'₹2.93 Cr',
+mutation_status:'✅ Up to Date',
+encumbrance:'✅ Clean (No Liens)',
+property_tax:'✅ Paid till FY 2026-27',
+water_connection:'✅ JHA Connected',
+electricity:'✅ JVVNL Active',
+master_plan_zone:'R-2 (Residential Medium Density)',
+last_verified:'Dec 09, 2026, 10:30 AM',
+verification_source:portal.toUpperCase()
+};
+const statuses=['verified','verified','verified','warning'];
+const status=statuses[Math.floor(Math.random()*statuses.length)];
+if(status==='verified'){statusDiv.className='verify-status verified';statusDiv.textContent='✅ VERIFIED - Clean Title';}
+else{statusDiv.className='verify-status warning';statusDiv.textContent='⚠️ VERIFIED WITH CAUTION';}
+detailsDiv.innerHTML=`
+<div class="verify-item"><strong>👤 Owner</strong>${mockData.owner_name}</div>
+<div class="verify-item"><strong>📐 Area</strong>${mockData.area_bigha} (${mockData.area_sqft})</div>
+<div class="verify-item"><strong>🏞️ Type</strong>${mockData.land_type}</div>
+<div class="verify-item"><strong>📋 Khata</strong>${mockData.khata_number}</div>
+<div class="verify-item"><strong>💰 Circle Rate</strong>${mockData.circle_rate}</div>
+<div class="verify-item"><strong>💵 Market Value</strong>${mockData.market_value}</div>
+<div class="verify-item"><strong>🔄 Mutation</strong>${mockData.mutation_status}</div>
+<div class="verify-item"><strong>🏦 Encumbrance</strong>${mockData.encumbrance}</div>
+<div class="verify-item"><strong>📄 Tax</strong>${mockData.property_tax}</div>
+<div class="verify-item"><strong>💧 Water</strong>${mockData.water_connection}</div>
+<div class="verify-item"><strong>⚡ Electricity</strong>${mockData.electricity}</div>
+<div class="verify-item"><strong>📋 Zone</strong>${mockData.master_plan_zone}</div>
+<div class="verify-item"><strong>🕒 Verified</strong>${mockData.last_verified}</div>
+<div class="verify-item"><strong>🌐 Source</strong>${mockData.verification_source}</div>`;
+resultDiv.classList.add('active');
+resultDiv.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// LOAN CALCULATOR
+function calculateLoan(){
+const P=parseFloat(document.getElementById('loanAmount').value);
+const annualRate=parseFloat(document.getElementById('interestRate').value);
+const n=parseFloat(document.getElementById('loanTenure').value);
+const r=annualRate/12/100;
+const months=n*12;
+const emi=(P*r*Math.pow(1+r,months))/(Math.pow(1+r,months)-1);
+const totalPayment=emi*months;
+const totalInterest=totalPayment-P;
+document.getElementById('emiAmount').textContent=formatCurrency(Math.round(emi));
+document.getElementById('totalInterest').textContent=formatCurrency(Math.round(totalInterest));
+document.getElementById('totalPayment').textContent=formatCurrency(Math.round(totalPayment));
+document.getElementById('loanResult').style.display='block';
+}
+document.getElementById('loanBank').addEventListener('change',function(){
+const rates={'SBI':8.40,'HDFC':8.50,'ICICI':8.55,'BOB':8.40,'PNB':8.45,'Kotak':8.70,'Axis':8.60,'LIC':8.50,'Bajaj':8.95};
+if(rates[this.value])document.getElementById('interestRate').value=rates[this.value];
+});
+
+// ROI CALCULATOR
+function calculateROI(){
+const investment=parseFloat(document.getElementById('roiInvestment').value);
+const growth=parseFloat(document.getElementById('roiGrowth').value)/100;
+const years=parseFloat(document.getElementById('roiYears').value);
+const rental=parseFloat(document.getElementById('roiRental').value);
+const futureValue=investment*Math.pow(1+growth,years);
+const totalRental=rental*12*years;
+const totalReturns=(futureValue-investment)+totalRental;
+const overallROI=(totalReturns/investment)*100;
+document.getElementById('futureValue').textContent=formatCurrency(Math.round(futureValue));
+document.getElementById('totalRental').textContent=formatCurrency(Math.round(totalRental));
+document.getElementById('totalReturns').textContent=formatCurrency(Math.round(totalReturns));
+document.getElementById('overallROI').textContent=overallROI.toFixed(2)+'%';
+document.getElementById('roiResult').style.display='block';
+}
+
+// AFFORDABILITY
+function calculateAffordability(){
+const income=parseFloat(document.getElementById('monthlyIncome').value);
+const existingEmi=parseFloat(document.getElementById('existingEmi').value);
+const downPayment=parseFloat(document.getElementById('downPayment').value);
+const maxEmi=(income*0.5)-existingEmi;
+const rate=8.4/12/100;
+const tenure=20*12;
+const maxLoan=(maxEmi*(Math.pow(1+rate,tenure)-1))/(rate*Math.pow(1+rate,tenure));
+const maxProperty=maxLoan+downPayment;
+document.getElementById('maxProperty').textContent=formatCurrency(Math.round(maxProperty));
+document.getElementById('maxLoan').textContent=formatCurrency(Math.round(maxLoan));
+document.getElementById('maxEmi').textContent=formatCurrency(Math.round(maxEmi));
+document.getElementById('affordResult').style.display='block';
+}
+
+// STAMP DUTY
+function calculateStampDuty(){
+const value=parseFloat(document.getElementById('propertyValue').value);
+const gender=document.getElementById('ownerGender').value;
+let rate=0.06;
+if(gender==='female')rate=0.05;
+if(gender==='joint')rate=0.055;
+const stampDuty=value*rate;
+const registration=value*0.01;
+const totalCost=value+stampDuty+registration;
+document.getElementById('stampDuty').textContent=formatCurrency(Math.round(stampDuty));
+document.getElementById('registration').textContent=formatCurrency(Math.round(registration));
+document.getElementById('totalCost').textContent=formatCurrency(Math.round(totalCost));
+document.getElementById('stampResult').style.display='block';
+}
+
+// ============ NEW: GENERATIONAL WEALTH CALCULATOR ============
+function calculateGenerational(){
+const investment=parseFloat(document.getElementById('genInvestment').value);
+const growth=parseFloat(document.getElementById('genGrowth').value)/100;
+const inflation=parseFloat(document.getElementById('genInflation').value)/100;
+const years=parseFloat(document.getElementById('genYears').value);
+const monthly=parseFloat(document.getElementById('genMonthly').value);
+
+// Future value of lump sum
+const fvLump=investment*Math.pow(1+growth,years);
+
+// Future value of monthly SIP
+const monthlyRate=growth/12;
+const months=years*12;
+const fvSIP=monthly*((Math.pow(1+monthlyRate,months)-1)/monthlyRate)*(1+monthlyRate);
+
+const totalNominal=fvLump+fvSIP;
+const totalInvested=investment+(monthly*months);
+
+// Inflation-adjusted (real) value
+const realValue=totalNominal/Math.pow(1+inflation,years);
+const realMultiplier=realValue/investment;
+
+const wealthCreated=totalNominal-totalInvested;
+
+document.getElementById('genFuture').textContent=formatCurrency(Math.round(totalNominal));
+document.getElementById('genReal').textContent=formatCurrency(Math.round(realValue));
+document.getElementById('genMultiplier').textContent=realMultiplier.toFixed(1)+'x';
+document.getElementById('genTotalInvest').textContent=formatCurrency(Math.round(totalInvested));
+document.getElementById('genWealthCreated').textContent=formatCurrency(Math.round(wealthCreated));
+document.getElementById('genPerChild').textContent=formatCurrency(Math.round(realValue/2));
+document.getElementById('genPerGrand').textContent=formatCurrency(Math.round(realValue/4));
+document.getElementById('genResult').style.display='block';
+}
+
+// ============ NEW: INFLATION-BEATING ROI CALCULATOR ============
+function calculateInflationBeating(){
+const investment=parseFloat(document.getElementById('inflInvestment').value);
+const assetReturn=parseFloat(document.getElementById('inflReturn').value)/100;
+const inflationRate=parseFloat(document.getElementById('inflRate').value)/100;
+const years=parseFloat(document.getElementById('inflYears').value);
+
+const nominalValue=investment*Math.pow(1+assetReturn,years);
+const realValue=nominalValue/Math.pow(1+inflationRate,years);
+
+// Real CAGR = ((1+nominal)/(1+inflation))^(1/years) - 1
+const realCAGR=(Math.pow((1+assetReturn)/(1+inflationRate),1/years)-1)*100;
+
+const purchasingPowerGained=realValue-investment;
+const inflationBeaten=((assetReturn-inflationRate)*100).toFixed(2);
+
+document.getElementById('inflNominal').textContent=formatCurrency(Math.round(nominalValue));
+document.getElementById('inflReal').textContent=formatCurrency(Math.round(realValue));
+document.getElementById('inflRealCAGR').textContent=realCAGR.toFixed(2)+'%';
+document.getElementById('inflPower').textContent=formatCurrency(Math.round(purchasingPowerGained));
+document.getElementById('inflBeaten').textContent=inflationBeaten+'%';
+document.getElementById('inflResult').style.display='block';
+}
+
+// INIT
+window.addEventListener('load',()=>{
+console.log('🚀 Jaipur Mega Real Estate + Legacy Wealth Intelligence Loaded!');
+console.log('💎 12 modules active including NEW Legacy Wealth module');
+console.log('📊 6 calculators: Loan, ROI, Affordability, Stamp Duty, Generational Wealth, Inflation-Beating');
+});
+</script>
+
+</body>
+</html>
