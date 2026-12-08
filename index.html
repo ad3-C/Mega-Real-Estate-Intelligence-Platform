@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaipur Real Estate Intelligence Platform - Mega Dashboard 2026</title>
+<meta name="description" content="Complete Jaipur real estate intelligence: RERA, JDA, Housing Boards, Master Plans, ROI, Loan Calculator, Demographics, Global Indicators & Butterfly Effects">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+:root {
+    --primary: #667eea;
+    --secondary: #764ba2;
+    --success: #28a745;
+    --warning: #ffc107;
+    --danger: #dc3545;
+    --info: #17a2b8;
+    --dark: #2d3748;
+    --light: #f8f9fa;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 15px;
+    color: #333;
+}
+
+.container { max-width: 1500px; margin: 0 auto; }
+
+/* Header */
+header {
+    text-align: center;
+    color: white;
+    padding: 30px 20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+header h1 { font-size: 2.2rem; margin-bottom: 8px; background: linear-gradient(90deg, #fff, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+header p { font-size: 1rem; opacity: 0.95; }
+.subtitle { font-size: 0.85rem; margin-top: 8px; opacity: 0.8; font-style: italic; }
+
+/* Stats Bar */
+.stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.stat-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+.stat-card:hover { transform: translateY(-3px); }
+.stat-card .number { font-size: 1.6rem; font-weight: bold; color: var(--primary); }
+.stat-card .label { color: #666; font-size: 0.8rem; margin-top: 3px; }
+.stat-card.green .number { color: var(--success); }
+.stat-card.orange .number { color: #fd7e14; }
+.stat-card.red .number { color: var(--danger); }
+
+/* Main Navigation */
+.main-nav {
+    background: white;
+    padding: 12px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    overflow-x: auto;
+    white-space: nowrap;
+}
+.nav-tabs {
+    display: flex;
+    gap: 8px;
+    min-width: max-content;
+}
+.nav-tab {
+    padding: 10px 16px;
+    background: var(--light);
+    color: var(--dark);
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 2px solid transparent;
+}
+.nav-tab:hover { background: #e9ecef; }
+.nav-tab.active {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    box-shadow: 0 4px 12px rgba(102,126,234,0.4);
+}
+
+/* Tab Content */
+.tab-content { display: none; animation: fadeIn 0.4s; }
+.tab-content.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Section Cards */
+.section-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.section-card h2 {
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+}
+.section-card h3 { color: var(--dark); margin: 15px 0 10px; font-size: 1.1rem; }
+
+/* Property Grid */
+.property-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+.property-card {
+    background: linear-gradient(135deg, #fff, #f8f9fa);
+    border-radius: 12px;
+    padding: 15px;
+    border-left: 4px solid var(--primary);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: all 0.3s;
+}
+.property-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+.property-card.commercial { border-left-color: #fd7e14; }
+.property-card.residential { border-left-color: var(--success); }
+.property-card.plot { border-left-color: var(--info); }
+.property-card.villa { border-left-color: #e83e8c; }
+.property-card.agricultural { border-left-color: #20c997; }
+
+.property-card h4 { color: var(--dark); margin-bottom: 8px; font-size: 1.05rem; }
+.property-meta { font-size: 0.85rem; color: #666; margin: 4px 0; }
+.property-price { font-size: 1.2rem; font-weight: bold; color: var(--success); margin: 8px 0; }
+.property-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+.tag {
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: #e9ecef;
+    color: #495057;
+}
+.tag.rera { background: #d4edda; color: #155724; }
+.tag.jda { background: #cce5ff; color: #004085; }
+.tag.hot { background: #f8d7da; color: #721c24; }
+
+/* Calculator Section */
+.calculator-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+}
+.calc-box {
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    border-radius: 15px;
+    padding: 20px;
+}
+.calc-box h3 { color: var(--dark); margin-bottom: 15px; text-align: center; }
+.calc-input { margin-bottom: 12px; }
+.calc-input label { display: block; font-size: 0.85rem; color: #555; margin-bottom: 4px; font-weight: 600; }
+.calc-input input, .calc-input select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: white;
+}
+.calc-input input:focus, .calc-input select:focus { outline: none; border-color: var(--primary); }
+.calc-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s;
+}
+.calc-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(102,126,234,0.4); }
+.calc-result {
+    margin-top: 15px;
+    padding: 15px;
+    background: white;
+    border-radius: 10px;
+    border-left: 4px solid var(--success);
+}
+.calc-result .big-number { font-size: 1.8rem; font-weight: bold; color: var(--success); }
+.calc-result .detail { font-size: 0.85rem; color: #666; margin: 4px 0; }
+
+/* Demographics */
+.demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+.demo-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    border-top: 4px solid var(--primary);
+}
+.demo-card h4 { color: var(--dark); font-size: 0.95rem; margin-bottom: 8px; }
+.demo-bar {
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 6px 0;
+}
+.demo-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 4px;
+    transition: width 1s;
+}
+.demo-stat { font-size: 0.8rem; color: #666; }
+
+/* Marketplace */
+.marketplace-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+}
+.market-card {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border-top: 4px solid var(--primary);
+}
+.market-card.seller { border-top-color: var(--success); }
+.market-card.buyer { border-top-color: var(--info); }
+.market-card.marketer { border-top-color: var(--warning); }
+.market-card h4 { margin-bottom: 8px; color: var(--dark); }
+.market-meta { font-size: 0.85rem; color: #666; margin: 4px 0; }
+.contact-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 14px;
+    background: var(--primary);
+    color: white;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+}
+
+/* Master Plan */
+.master-plan-timeline {
+    position: relative;
+    padding-left: 30px;
+    margin-top: 15px;
+}
+.master-plan-timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--primary), var(--secondary));
+}
+.timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 3px solid var(--primary);
+}
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -26px;
+    top: 20px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--primary);
+}
+.timeline-year { font-weight: bold; color: var(--primary); font-size: 1rem; }
+.timeline-desc { color: #555; font-size: 0.9rem; margin-top: 5px; line-height: 1.5; }
+
+/* Global Indicators */
+.global-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+.global-card {
+    background: linear-gradient(135deg, #fff, #f0f4ff);
+    padding: 18px;
+    border-radius: 12px;
+    border-left: 4px solid var(--primary);
+}
+.global-card.positive { border-left-color: var(--success); }
+.global-card.negative { border-left-color: var(--danger); }
+.global-card.neutral { border-left-color: var(--warning); }
+.global-card h4 { font-size: 0.95rem; color: var(--dark); margin-bottom: 6px; }
+.global-value { font-size: 1.3rem; font-weight: bold; margin: 6px 0; }
+.global-card.positive .global-value { color: var(--success); }
+.global-card.negative .global-value { color: var(--danger); }
+.global-card.neutral .global-value { color: #fd7e14; }
+.global-impact { font-size: 0.8rem; color: #666; line-height: 1.4; }
+
+/* Butterfly Effect - Poetic Section */
+.butterfly-section {
+    background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+}
+.butterfly-section::before {
+    content: '🦋';
+    position: absolute;
+    font-size: 15rem;
+    opacity: 0.05;
+    right: -20px;
+    top: -30px;
+}
+.butterfly-section h2 {
+    color: #ffd700;
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 10px;
+}
+.butterfly-quote {
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin: 15px 0;
+    padding: 15px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    border-left: 3px solid #ffd700;
+}
+.butterfly-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+.butterfly-item {
+    background: rgba(255,255,255,0.08);
+    padding: 15px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+.butterfly-item h4 { color: #ffd700; font-size: 0.95rem; margin-bottom: 6px; }
+.butterfly-item p { font-size: 0.85rem; line-height: 1.5; opacity: 0.9; }
+
+/* Ground Reports */
+.report-tabs { display: flex; gap: 8px; margin-bottom: 15px; flex-wrap: wrap; }
+.report-tab {
+    padding: 8px 16px;
+    background: #f0f0f0;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+}
+.report-tab.active { background: var(--primary); color: white; }
+.report-content { display: none; }
+.report-content.active { display: block; }
+.report-item {
+    padding: 12px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--primary);
+}
+.report-item .date { font-size: 0.75rem; color: #888; }
+.report-item .title { font-weight: 600; color: var(--dark); margin: 4px 0; }
+.report-item .desc { font-size: 0.85rem; color: #555; line-height: 1.5; }
+
+/* Infrastructure */
+.infra-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 15px;
+}
+.infra-card {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.infra-card h4 { color: var(--dark); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.infra-status {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 8px;
+}
+.infra-status.active { background: #d4edda; color: #155724; }
+.infra-status.planned { background: #fff3cd; color: #856404; }
+.infra-status.ongoing { background: #cce5ff; color: #004085; }
+
+/* Footer */
+footer {
+    text-align: center;
+    color: white;
+    padding: 20px;
+    margin-top: 30px;
+    opacity: 0.9;
+    font-size: 0.85rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header h1 { font-size: 1.5rem; }
+    .nav-tab { padding: 8px 12px; font-size: 0.8rem; }
+    .section-card { padding: 15px; }
+    .butterfly-section { padding: 20px; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Header -->
+    <header>
+        <h1>🏙️ Jaipur Real Estate Intelligence Platform</h1>
+        <p>RERA • JDA • Housing Boards • Master Plans • ROI • Loan Calculator • Demographics • Global Indicators</p>
+        <p class="subtitle">✨ "Where data meets destiny, and silence speaks through butterfly wings" ✨</p>
+        <p style="margin-top:8px; font-size:0.8rem; opacity:0.7;">📅 Live Data: December 09, 2026 | Jaipur, Rajasthan, India 🇮🇳</p>
+    </header>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-card"><div class="number">847</div><div class="label">Total Projects</div></div>
+        <div class="stat-card green"><div class="number">₹4,850/sqft</div><div class="label">Avg Rate</div></div>
+        <div class="stat-card orange"><div class="number">+18.5%</div><div class="label">YoY Growth</div></div>
+        <div class="stat-card"><div class="number">312</div><div class="label">RERA Verified</div></div>
+        <div class="stat-card green"><div class="number">24</div><div class="label">New Launches</div></div>
+        <div class="stat-card red"><div class="number">8.4%</div><div class="label">Avg Loan Rate</div></div>
+    </div>
+
+    <!-- Main Navigation -->
+    <div class="main-nav">
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-tab="properties">🏘️ Properties</div>
+            <div class="nav-tab" data-tab="authorities">🏛️ Authorities</div>
+            <div class="nav-tab" data-tab="masterplan">📜 Master Plan</div>
+            <div class="nav-tab" data-tab="demographics">👥 Demographics</div>
+            <div class="nav-tab" data-tab="marketplace">🤝 Marketplace</div>
+            <div class="nav-tab" data-tab="calculators">🧮 Calculators</div>
+            <div class="nav-tab" data-tab="infrastructure">🏗️ Infrastructure</div>
+            <div class="nav-tab" data-tab="reports">📊 Ground Reports</div>
+            <div class="nav-tab" data-tab="global">🌍 Global Signals</div>
+            <div class="nav-tab" data-tab="butterfly">🦋 Butterfly Effect</div>
+        </div>
+    </div>
+
+    <!-- ============ TAB 1: PROPERTIES ============ -->
+    <div id="tab-properties" class="tab-content active">
+        <div class="section-card">
+            <h2>🏘️ Complete Property Categories</h2>
+            <p style="color:#666; margin-bottom:15px;">Jaipur ki har type ki property - Residential, Commercial, Plots, Villas, Agricultural - sab ek jagah</p>
+
+            <h3>🏢 Residential Properties (Flats & Societies)</h3>
+            <div class="property-grid">
+                <div class="property-card residential">
+                    <h4>Mahima Meera Heights</h4>
+                    <div class="property-meta">📍 Jagatpura | 🏢 Mahima Group</div>
+                    <div class="property-meta">🏠 2/3 BHK | 📐 1150-1650 sqft</div>
+                    <div class="property-price">₹45L - ₹72L</div>
+                    <div class="property-tags">
+                        <span class="tag rera">✅ RERA</span>
+                        <span class="tag">Society</span>
+                        <span class="tag hot">🔥 Hot</span>
+                    </div>
+                </div>
+                <div class="property-card residential">
+                    <h4>Ashiana Umang Phase 3</h4>
+                    <div class="property-meta">📍 SEZ | 🏢 Ashiana Housing</div>
+                    <div class="property-meta">🏠 2/3 BHK | 📐 1100-1600 sqft</div>
+                    <div class="property-price">₹42L - ₹68L</div>
+                    <div class="property-tags">
+                        <span class="tag rera">✅ RERA</span>
+                        <span class="tag">Senior Living</span>
+                    </div>
+                </div>
+                <div class="property-card residential">
+                    <h4>Siddharth Oasis</h4>
+                    <div class="property-meta">📍 Tonk Road | 🏢 Siddharth Group</div>
+                    <div class="property-meta">🏠 3/4 BHK | 📐 1450-2200 sqft</div>
+                    <div class="property-price">₹55L - ₹95L</div>
+                    <div class="property-tags">
+                        <span class="tag rera">✅ RERA</span>
+                        <span class="tag">Premium</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top:25px;">🏬 Commercial Properties</h3>
+            <div class="property-grid">
+                <div class="property-card commercial">
+                    <h4>World Trade Park Extension</h4>
+                    <div class="property-meta">📍 Malviya Nagar | 🏢 WTP Group</div>
+                    <div class="property-meta">🏪 Shops & Offices | 📐 300-2000 sqft</div>
+                    <div class="property-price">₹1.2Cr - ₹8Cr</div>
+                    <div class="property-tags">
+                        <span class="tag rera">✅ RERA</span>
+                        <span class="tag">Commercial</span>
+                        <span class="tag hot">🔥 Premium</span>
+                    </div>
+                </div>
+                <div class="property-card commercial">
+                    <h4>Jaipur Central Mall</h4>
+                    <div class="property-meta">📍 Ajmer Road | 🏢 Anchor Group</div>
+                    <div class="property-meta">🏪 Retail Spaces | 📐 500-3000 sqft</div>
+                    <div class="property-price">₹85L - ₹4.5Cr</div>
+                    <div class="property-tags">
+                        <span class="tag jda">✅ JDA</span>
+                        <span class="tag">Retail</span>
+                    </div>
+                </div>
+                <div class="property-card commercial">
+                    <h4>IT SEZ Tech Park</h4>
+                    <div class="property-meta">📍 Sitapura SEZ | 🏢 RIICO</div>
+                    <div class="property-meta">🏢 Office Spaces | 📐 1000-10000 sqft</div>
+                    <div class="property-price">₹65/sqft/month</div>
+                    <div class="property-tags">
+                        <span class="tag">SEZ</span>
+                        <span class="tag">IT Park</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top:25px;">📐 Plotting Areas</h3>
+            <div class="property-grid">
+                <div class="property-card plot">
+                    <h4>Mahima Elanza Plots</h4>
+                    <div class="property-meta">📍 Ajmer Road | 🏢 Mahima Group</div>
+                    <div class="property-meta">📐 100-300 sqyrd</div>
+                    <div class="property-price">₹35L - ₹1.2Cr</div>
+                    <div class="property-tags">
+                        <span class="tag rera">✅ RERA</span>
+                        <span class="tag jda">✅ JDA</span>
+                        <span class="tag">Plotted</span>
+                    </div>
+                </div>
+                <div class="property-card plot">
+                    <h4>JDA Approved Plots - Mansarovar Ext.</h4>
+                    <div class="property-meta">📍 Mansarovar | 🏢 JDA</div>
+                    <div class="property-meta">📐 80-200 sqyrd</div>
+                    <div class="property-price">₹28L - ₹75L</div>
+                    <div class="property-tags">
+                        <span class="tag jda">✅ JDA Approved</span>
+                        <span class="tag">Residential</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top:25px;">🏡 Villas & Dream Homes</h3>
+            <div class="property-grid">
+                <div class="property-card villa">
+                    <h4>Landcraft Sky Villas</h4>
+                    <div class="property-meta">📍 Jagatpura | 🏢 Landcraft</div>
+                    <div class="property-meta">🏡 4 BHK Villa | 📐 3000-4500 sqft</div>
+                    <div class="property-price">₹2.5Cr - ₹4.5Cr</div>
+                    <div class="property-tags">
+                        <span class="tag rera">✅ RERA</span>
+                        <span class="tag">Luxury</span>
+                        <span class="tag">Dream Home</span>
+                    </div>
+                </div>
+                <div class="property-card villa">
+                    <h4>C-Scheme Bungalows</h4>
+                    <div class="property-meta">📍 C-Scheme | 🏢 Premium Developers</div>
+                    <div class="property-meta">🏡 Independent Bungalow | 📐 5000+ sqft</div>
+                    <div class="property-price">₹8Cr - ₹25Cr</div>
+                    <div class="property-tags">
+                        <span class="tag">Ultra Luxury</span>
+                        <span class="tag hot">🔥 Elite</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top:25px;">🌾 Agricultural Land</h3>
+            <div class="property-grid">
+                <div class="property-card agricultural">
+                    <h4>Farmhouse Plots - Dausa Road</h4>
+                    <div class="property-meta">📍 Dausa Road | 🏢 Multiple</div>
+                    <div class="property-meta">🌾 1 Acre - 10 Acres</div>
+                    <div class="property-price">₹25L - ₹3Cr per acre</div>
+                    <div class="property-tags">
+                        <span class="tag">Agricultural</span>
+                        <span class="tag">Farmhouse</span>
+                    </div>
+                </div>
+                <div class="property-card agricultural">
+                    <h4>Converted Farmhouse - Tonk Road</h4>
+                    <div class="property-meta">📍 Tonk Road | 🏢 Revenue Dept Approved</div>
+                    <div class="property-meta">🌾 5000-20000 sqft</div>
+                    <div class="property-price">₹1.5Cr - ₹5Cr</div>
+                    <div class="property-tags">
+                        <span class="tag">Converted</span>
+                        <span class="tag">Non-Agri</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ TAB 2: AUTHORITIES ============ -->
+    <div id="tab-authorities" class="tab-content">
+        <div class="section-card">
+            <h2>🏛️ Regulatory Authorities & Housing Boards</h2>
+
+            <h3>📋 RERA Rajasthan (Real Estate Regulatory Authority)</h3>
+            <div class="property-grid">
+                <div class="property-card">
+                    <h4>Registered Projects</h4>
+                    <div class="property-price">312 Active</div>
+                    <div class="property-meta">• 187 Ongoing | 89 Completed | 36 New</div>
+                    <div class="property-meta">• Complaints Resolved: 94%</div>
+                    <div class="property-tags"><span class="tag rera">Official Portal</span></div>
+                </div>
+                <div class="property-card">
+                    <h4>RERA Compliance Rate</h4>
+                    <div class="property-price">96.8%</div>
+                    <div class="property-meta">• Jaipur leads Rajasthan in compliance</div>
+                    <div class="property-meta">• Agent Registration: 1,247</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top:20px;">🏗️ JDA (Jaipur Development Authority)</h3>
+            <div class="property-grid">
+                <div class="property-card">
+                    <h4>JDA Approved Colonies</h4>
+                    <div class="property-price">156 Active</div>
+                    <div class="property-meta">• Vaishali, Mansarovar, Malviya Nagar</div>
+                    <div class="property-meta">• New colonies: 12 in 2026</div>
+                    <div class="property-tags"><span class="tag jda">JDA Verified</span></div>
+                </div>
+                <div class="property-card">
+                    <h4>Layout Approvals (2026)</h4>
+                    <div class="property-price">48 New</div>
+                    <div class="property-meta">• Total area: 2,450 acres</div>
+                    <div class="property-meta">• Avg processing time: 45 days</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top:20px;">🏘️ Housing Boards</h3>
+            <div class="property-grid">
+                <div class="property-card">
+                    <h4>RSHA (Rajasthan State Housing Board)</h4>
+                    <div class="property-price">24 Schemes</div>
+                    <div class="property-meta">• Affordable: 12 | Mid: 8 | Premium: 4</div>
+                    <div class="property-meta">• EWS quota: 15% reserved</div>
+                    <div class="property-tags"><span class="tag">Govt Scheme</span></div>
+                </div>
+                <div class="property-card">
+                    <h4>RIICO Industrial Areas</h4>
+                    <div class="property-price">18 Zones</div>
+                    <div class="property-meta">• Sitapura, Vishwakarma, Mansarovar</div>
+                    <div class="property-meta">• Total allocated: 8,500 acres</div>
+                </div>
+                <div class="property-card">
+                    <h4>PMAY (Pradhan Mantri Awas Yojana)</h4>
+                    <div class="property-price">₹2.67L Subsidy</div>
+                    <div class="property-meta">• CLSS benefit for EWS/LIG</div>
+                    <div class="property-meta">• Jaipur target: 45,000 houses</div>
+                    <div class="property-tags"><span class="tag">Central Govt</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ TAB 3: MASTER PLAN ============ -->
+    <div id="tab-masterplan" class="tab-content">
+        <div class="section-card">
+            <h2>📜 Jaipur Master Plan 2025-2045 & Development Estimates</h2>
+
+            <h3>🎯 Vision 2045 - Future Development Zones</h3>
+            <div class="master-plan-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2026-2027: Immediate Focus</div>
+                    <div class="timeline-desc">Metro Phase 2 completion (Mansarovar to Bani Park), Ring Road expansion, Ajmer Road IT corridor development. Expected property appreciation: 15-20%</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2028-2030: Growth Phase</div>
+                    <div class="timeline-desc">Delhi-Mumbai Expressway impact, new airport expansion, SEZ industrial growth. Tonk Road & Delhi Road corridors to see 30-40% appreciation</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2031-2035: Maturity Phase</div>
+                    <div class="timeline-desc">Jaipur as smart city fully operational, satellite townships development (Kotputli, Shahpura). Projected 50-70% returns</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2036-2045: Long-term Vision</div>
+                    <div class="timeline-desc">Jaipur metropolitan area expansion to 150km radius, integration with Delhi-Mumbai industrial corridor. 100%+ returns expected in prime zones</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top:25px;">💰 Future Return Estimates by Zone</h3>
+            <div class="property-grid">
+                <div class="property-card">
+                    <h4>Jagatpura Corridor</h4>
+                    <div class="property-price">+22% CAGR</div>
+                    <div class="property-meta">5-year projection: ₹4,800 → ₹13,000/sqft</div>
+                    <div class="property-meta">Driver: IT hub, educational institutes</div>
+                </div>
+                <div class="property-card">
+                    <h4>Ajmer Road</h4>
+                    <div class="property-price">+18% CAGR</div>
+                    <div class="property-meta">5-year projection: ₹3,800 → ₹8,700/sqft</div>
+                    <div class="property-meta">Driver: Metro, expressway</div>
+                </div>
+                <div class="property-card">
+                    <h4>Tonk Road</h4>
+                    <div class="property-price">+25% CAGR</div>
+                    <div class="property-meta">5-year projection: ₹3,200 → ₹9,800/sqft</div>
+                    <div class="property-meta">Driver: New airport route</div>
+                </div>
+                <div class="property-card">
+                    <h4>Delhi Road</h4>
+                    <div class="property-price">+20% CAGR</div>
+                    <div class="property-meta">5-year projection: ₹3,500 → ₹8,900/sqft</div>
+                    <div class="property-meta">Driver: Industrial corridor</div>
+                </div>
+                <div class="property-card">
+                    <h4>Sitapura SEZ</h4>
+                    <div class="property-price">+15% CAGR</div>
+                    <div class="property-meta">5-year projection: ₹2,800 → ₹5,600/sqft</div>
+                    <div class="property-meta">Driver: Industrial + rental demand</div>
+                </div>
+                <div class="property-card">
+                    <h4>Satellite Towns</h4>
+                    <div class="property-price">+30% CAGR</div>
+                    <div class="property-meta">5-year projection: ₹1,500 → ₹5,600/sqft</div>
+                    <div class="property-meta">Driver: Spillover demand</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ TAB 4: DEMOGRAPHICS ============ -->
+    <div id="tab-demographics" class="tab-content">
+        <div class="section-card">
+            <h2>👥 Demographics, Interest & Behavior Analytics</h2>
+
+            <h3>📊 Jaipur Population & Demographics (2026)</h3>
+            <div class="demo-grid">
+                <div class="demo-card">
+                    <h4>Total Population</h4>
+                    <div class="property-price">42.2 Lakhs</div>
+                    <div class="demo-stat">Metro area: 48 Lakh+</div>
+                    <div class="demo-bar"><div class="demo-bar-fill" style="width: 85%;"></div></div>
+                </div>
+                <div class="demo-card">
+                    <h4>Age 25-45 (Buyers)</h4>
+                    <div class="property-price">38%</div>
+                    <div class="demo-stat">Primary home buyer segment</div>
+                    <div class="demo-bar"><div class="demo-bar-fill" style="width: 38%;"></div></div>
+                </div>
+                <div class="demo-card">
+                    <h4>IT Professionals</h4>
+                    <div class="property-price">2.8 Lakh</div>
+                    <div class="demo-stat">Growing at 12% annually</div>
+                    <div class="demo-bar"><div class="demo-bar-fill" style="width: 55%;"></div></div>
+                </div>
+                <div class="demo-card">
+                    <h4>Students Population</h4>
+                    <div class="property-price">4.5 Lakh</div>
+                    <div class="demo-stat">Rental demand driver</div>
+                    <div class="demo-bar"><div class="demo-bar-fill" style="width: 65%;"></div></div>
+                </div>
+                <div class="demo-card">
+                    <h4>NRI Investors</h4>
+                    <div class="property-price">22%</div>
+                    <div class="demo-stat">Of premium property buyers</div>
+                    <div class="demo-bar"><div class="demo-bar-fill" style="width: 22%;"></div></div>
+                </div>
+                <div class="demo-card">
+                    <h4>Avg Household Income</h4>
+                    <div class="property-price">₹8.5 Lakh/yr</div>
+                    <div class="demo-stat">Upper middle class growing</div>
+                    <div class="demo-bar"><div class="demo-bar-fill" style="width: 70%;"></div></div>
+                </div>
+            </div>
+
+            <h3 style="margin-top:25px;">🎯 Buyer Interest & Behavior Patterns</h3>
+            <div class="property-grid">
+                <div class="property-card">
+                    <h4>Budget Preference</h4>
+                    <div class="property-meta">• ₹25-50L: 45% buyers</div>
+                    <div class="property-meta">• ₹50L-1Cr: 35% buyers</div>
+                    <div class="property-meta">• ₹1Cr+: 20% buyers</div>
+                </div>
+                <div class="property-card">
+                    <h4>Configuration Demand</h4>
+                    <div class="property-meta">• 2 BHK: 52% (highest)</div>
+                    <div class="property-meta">• 3 BHK: 32%</div>
+                    <div class="property-meta">• 4 BHK/Villa: 16%</div>
+                </div>
+                <div class="property-card">
+                    <h4>Location Preference</h4>
+                    <div class="property-meta">• Jagatpura: 28%</div>
+                    <div class="property-meta">• Ajmer Road: 24%</div>
+                    <div class="property-meta">• Vaishali/Mansarovar: 22%</div>
+                    <div class="property-meta">• Tonk Road: 15%</div>
+                    <div class="property-meta">• Others: 11%</div>
+                </div>
+                <div class="property-card">
+                    <h4>Purchase Motivation</h4>
+                    <div class="property-meta">• End-use: 58%</div>
+                    <div class="property-meta">• Investment: 32%</div>
+                    <div class="property-meta">• Rental income: 10%</div>
+                </div>
+                <div class="property-card">
+                    <h4>Decision Timeline</h4>
+                    <div class="property-meta">• 1-3 months: 35%</div>
+                    <div class="property-meta">• 3-6 months: 40%</div>
+                    <div class="property-meta">• 6-12 months: 20%</div>
+                    <div class="property-meta">• 1 year+: 5%</div>
+                </div>
+                <div class="property-card">
+                    <h4>Financing Pattern</h4>
+                    <div class="property-meta">• Home loan: 68%</div>
+                    <div class="property-meta">• Self-funded: 22%</div>
+                    <div class="property-meta">• Combined: 10%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ TAB 5: MARKETPLACE ============ -->
+    <div id="tab-marketplace" class="tab-content">
+        <div class="section-card">
+            <h2>🤝 Property Marketplace - Sellers, Buyers & Marketers</h2>
+
+            <h3>🏷️ Featured Sellers</h3>
+            <div class="marketplace-grid">
+                <div class="market-card seller">
+                    <h4>Mahima Group</h4>
+                    <div class="market-meta">📍 Multiple locations | 🏢 Premium Builder</div>
+                    <div class="market-meta">📞 +91-141-XXXXXXX</div>
+                    <div class="market-meta">🏘️ 12 active projects</div>
+                    <button class="contact-btn">📞 Contact</button>
+                </div>
+                <div class="market-card seller">
+                    <h4>Mangalam Group</h4>
+                    <div class="market-meta">📍 Ajmer Road | 🏢 Trusted Builder</div>
+                    <div class="market-meta">📞 +91-141-XXXXXXX</div>
+                    <div class="market-meta">🏘️ 8 active projects</div>
+                    <button class="contact-btn">📞 Contact</button>
+                </div>
+                <div class="market-card seller">
+                    <h4>Mr. Rajesh Sharma (Individual)</h4>
+                    <div class="market-meta">📍 Vaishali Nagar | 🏠 Plot Owner</div>
+                    <div class="market-meta">📐 200 sqyrd | 💰 ₹65L</div>
+                    <button class="contact-btn">📞 Contact</button>
+                </div>
+            </div>
+
+            <h3 style="margin-top:25px;">🔍 Active Buyers</h3>
+            <div class="marketplace-grid">
+                <div class="market-card buyer">
+                    <h4>IT Professional - Budget ₹50-75L</h4>
+                    <div class="market-meta">📍 Looking: Jagatpura/SEZ</div>
+                    <div class="market-meta">🏠 2/3 BHK | Self-use</div>
+                    <div class="market-meta">⏰ Ready to buy in 2 months</div>
+                    <button class="contact-btn">📧 Match</button>
+                </div>
+                <div class="market-card buyer">
+                    <h4>NRI Investor - Budget ₹1-2Cr</h4>
+                    <div class="market-meta">📍 Looking: Premium locations</div>
+                    <div class="market-meta">🏘️ Villa/Plot | Investment</div>
+                    <div class="market-meta">⏰ Visit planned March 2027</div>
+                    <button class="contact-btn">📧 Match</button>
+                </div>
+                <div class="market-card buyer">
+                    <h4>Young Couple - Budget ₹35-50L</h4>
+                    <div class="market-meta">📍 Looking: Ajmer Road</div>
+                    <div class="market-meta">🏠 2 BHK | Home loan pre-approved</div>
+                    <button class="contact-btn">📧 Match</button>
+                </div>
+            </div>
+
+            <h3 style="margin-top:25px;">📢 Top Marketers & Channel Partners</h3>
+            <div class="marketplace-grid">
+                <div class="market-card marketer">
+                    <h4>Jaipur Property Hub</h4>
+                    <div class="market-meta">📊 500+ deals closed | ⭐ 4.8 rating</div>
+                    <div class="market-meta">🏢 All major builders tied up</div>
+                    <button class="contact-btn">🤝 Partner</button>
+                </div>
+                <div class="market-card marketer">
+                    <h4>Rajasthan Realty Advisors</h4>
+                    <div class="market-meta">📊 15 years experience | ⭐ 4.9 rating</div>
+                    <div class="market-meta">🎯 Investment consulting</div>
+                    <button class="contact-btn">🤝 Partner</button>
+                </div>
+                <div class="market-card marketer">
+                    <h4>Pink City Property Consultants</h4>
+                    <div class="market-meta">📊 NRI specialist | ⭐ 4.7 rating</div>
+                    <div class="market-meta">🌍 Virtual tours available</div>
+                    <button class="contact-btn">🤝 Partner</button>
+                </div>
+            </div>
+
+            <h3 style="margin-top:25px;">👥 Investment Groups & Communities</h3>
+            <div class="property-grid">
+                <div class="property-card">
+                    <h4>Jaipur Real Estate Investors</h4>
+                    <div class="property-meta">👥 12,500 members | WhatsApp</div>
+                    <div class="property-meta">📊 Daily market updates</div>
+                </div>
+                <div class="property-card">
+                    <h4>NRI Jaipur Property Forum</h4>
+                    <div class="property-meta">👥 3,200 members | Telegram</div>
+                    <div class="property-meta">🌍 NRI-focused discussions</div>
+                </div>
+                <div class="property-card">
+                    <h4>CREDAI Jaipur Chapter</h4>
+                    <div class="property-meta">👥 85 builders | Official body</div>
+                    <div class="property-meta">🏛️ Industry standards</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ TAB 6: CALCULATORS ============ -->
+    <div id="tab-calculators" class="tab-content">
+        <div class="section-card">
+            <h2>🧮 Smart Calculators - Loan, ROI & Investment</h2>
+
+            <div class="calculator-grid">
